@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <title>ALGILMO Barber Shop | Sitio Oficial y Reservas</title>
   <meta name="description" content="ALGILMO Barber Shop (@algilmo_barber). Agenda tu cita en barbería o a domicilio con Miguel Gómez: Corte Sencillo ($20.000), Corte + Mascarilla ($22.000) y Corte Premium ALGILMO con masaje relajante y bebida ($25.000). WhatsApp +57 314 895 7478." />
+  <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0A0A0A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -527,7 +528,41 @@
     </div>
   </section>
 
-  
+  <!-- ==================== GALERÍA MULTIMEDIA (FOTOS Y REELS 360°) ==================== -->
+  <section id="galeria" class="py-20 md:py-28 bg-[#0A0A0A] text-white card-3d-stage">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1A1A1A] border border-[#262626]">
+            <i data-lucide="camera" class="w-3.5 h-3.5 text-white"></i>
+            <span class="text-xs font-semibold uppercase tracking-widest text-neutral-200">@algilmo_barber • Trabajos Reales</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white">
+            GALERÍA DE CORTES &amp; REELS 360°
+          </h2>
+          <p class="text-sm text-neutral-400 max-w-xl">
+            Filtra por tipo de contenido y toca cualquier tarjeta para ampliarla en el visor modal. Si algún archivo local no está disponible en tu dispositivo, se muestra una tarjeta de respaldo limpia sin errores.
+          </p>
+        </div>
+
+        <a href="https://www.instagram.com/algilmo_barber?avpt=MWJmbHJ2bGVzem51Ng==" target="_blank" rel="noopener noreferrer" class="btn-3d-light inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider self-start lg:self-auto">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+          <span>Ver @algilmo_barber</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <div id="gallery-filters" class="flex flex-wrap items-center gap-3 mb-8"></div>
+      <div id="gallery-3d-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SISTEMA DE AGENDAMIENTO (BARBERÍA Y A DOMICILIO) ==================== -->
+  <section id="agendar" class="py-20 md:py-28 bg-[#F5F5F5] border-t border-[#E5E5E5] card-3d-stage">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
       <div class="max-w-2xl mb-12">
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#666666]">Reserva en Línea</span>
         <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-[#0A0A0A] mt-2">
@@ -1013,7 +1048,7 @@
       '05:30 PM'
     ];
 
-  var GALLERY_ITEMS = [
+    var GALLERY_ITEMS = [
       {
         id: 'cut-1',
         title: 'Low Taper & Cerquillo Limpio',
@@ -1060,7 +1095,7 @@
         mediaSrc: 'WhatsApp Video 2026-12-06 at 8.44.01 PM.mp4'
       }
     ];
-    
+
     var state = {
       modality: 'barberia',
       serviceId: 'corte-sencillo',
