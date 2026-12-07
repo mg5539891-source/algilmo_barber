@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>ALGILMO Barber Shop | Sitio Oficial y Reservas</title>
+  <meta name="description" content="ALGILMO Barber Shop (@algilmo_barber). Agenda tu cita en barbería o a domicilio con Miguel Gómez: Corte Sencillo ($20.000), Corte + Mascarilla ($22.000) y Corte Premium ALGILMO con masaje relajante y bebida ($25.000). WhatsApp +57 314 895 7478." />
+  <meta name="theme-color" content="#0A0A0A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ALGILMO Barber" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <!-- Google Fonts: Syne & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    try {
+      if (window.tailwind) {
+        tailwind.config = {
+          theme: {
+            extend: {
+              fontFamily: {
+                sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Roboto', 'sans-serif'],
+                display: ['Syne', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+              },
+              colors: {
+                brand: {
+                  black: '#0A0A0A',
+                  white: '#FFFFFF',
+                  grayLight: '#F5F5F5',
+                  grayBorder: '#E5E5E5',
+                  grayDark: '#262626',
+                }
+              }
+            }
+          }
+        };
+      }
+    } catch (configError) {
+      console.warn('Tailwind config error caught:', configError);
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-canvas: #FFFFFF;
+      --bg-surface: #F5F5F5;
+      --ink-primary: #0A0A0A;
+      --ink-muted: #666666;
+      --border-hairline: #E5E5E5;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Roboto', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .safe-bottom-bar {
+      padding-bottom: calc(0.625rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Botones Físicos 3D Táctiles Consistentes en Android, iOS y Escritorio */
+    .btn-3d-dark {
+      position: relative;
+      background-color: #0A0A0A;
+      color: #FFFFFF;
+      border: 1.5px solid #0A0A0A;
+      box-shadow: 0 5px 0 #3F3F46, 0 10px 20px rgba(10, 10, 10, 0.2);
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .btn-3d-dark::before,
+    .btn-3d-light::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+    }
+
+    .btn-3d-dark::after,
+    .btn-3d-light::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.24) 50%, transparent 80%);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+
+    .btn-3d-dark:hover {
+      transform: translate3d(0, -2px, 0);
+      box-shadow: 0 7px 0 #3F3F46, 0 14px 24px rgba(10, 10, 10, 0.26);
+      background-color: #171717;
+    }
+
+    .btn-3d-dark:hover::after,
+    .btn-3d-light:hover::after {
+      left: 140%;
+    }
+
+    .btn-3d-dark:active,
+    .btn-3d-dark.is-pressed {
+      transform: translate3d(0, 4px, 0);
+      box-shadow: 0 1px 0 #3F3F46, 0 4px 8px rgba(10, 10, 10, 0.18);
+    }
+
+    .btn-3d-light {
+      position: relative;
+      background-color: #FFFFFF;
+      color: #0A0A0A;
+      border: 1.5px solid #0A0A0A;
+      box-shadow: 0 5px 0 #0A0A0A, 0 10px 20px rgba(10, 10, 10, 0.1);
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .btn-3d-light:hover {
+      transform: translate3d(0, -2px, 0);
+      box-shadow: 0 7px 0 #0A0A0A, 0 14px 24px rgba(10, 10, 10, 0.16);
+      background-color: #FAFAFA;
+    }
+
+    .btn-3d-light:active,
+    .btn-3d-light.is-pressed {
+      transform: translate3d(0, 4px, 0);
+      box-shadow: 0 1px 0 #0A0A0A, 0 4px 8px rgba(10, 10, 10, 0.12);
+    }
+
+    /* Escenario e Inclinación 3D Segura Sin Sacudir el Scroll Móvil */
+    .card-3d-stage {
+      perspective: 1100px;
+    }
+
+    .card-3d-inner {
+      position: relative;
+      transform-style: preserve-3d;
+      transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale3d(var(--sc, 1), var(--sc, 1), var(--sc, 1));
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      will-change: transform;
+    }
+
+    .card-3d-inner.is-resetting {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.25s ease;
+    }
+
+    .spec-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at var(--gx, 50%) var(--gy, 50%),
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.05) 38%,
+        transparent 72%
+      );
+      opacity: var(--go, 0);
+      transition: opacity 0.25s ease;
+      z-index: 20;
+    }
+
+    @keyframes gentleEmblemFloat {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(-1deg);
+      }
+      50% {
+        transform: translate3d(0, -6px, 0) rotate(1deg);
+      }
+    }
+
+    .emblem-float-3d {
+      animation: gentleEmblemFloat 5.4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .emblem-float-3d {
+        animation: none;
+      }
+      .btn-3d-dark,
+      .btn-3d-light,
+      .card-3d-inner {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0A0A0A] font-sans antialiased selection:bg-[#0A0A0A] selection:text-white">
+
+  <!-- Emblema Circular Orgánico ALGILMO en SVG ("ALG" arriba, "ILMO" abajo) -->
+  <template id="algilmo-logo-template">
+    <svg viewBox="0 0 300 300" class="w-full h-full block" role="img" aria-label="Logo Oficial ALGILMO Barber Shop">
+      <circle cx="150" cy="150" r="146" fill="#FFFFFF" />
+      <g fill="#0A0A0A">
+        <!-- Fila superior: A L G -->
+        <path d="M50,143 C42,143 38,136 41,123 C48,89 70,45 93,36 C106,31 114,39 110,54 C104,77 103,101 110,123 C114,135 106,143 94,143 C86,143 82,136 80,127 L65,127 C63,136 58,143 50,143 Z M69,104 L78,104 C78,93 79,80 82,70 C76,80 71,93 69,104 Z" />
+        <path d="M124,143 C114,143 111,135 113,120 C117,93 117,60 112,35 C110,23 118,15 130,15 C143,15 150,23 146,38 C140,63 137,89 137,110 C146,110 155,104 163,104 C172,104 178,112 175,123 C172,137 157,143 124,143 Z" />
+        <path d="M228,145 C188,145 164,116 164,76 C164,39 186,19 215,23 C239,27 261,45 266,61 C269,73 259,83 247,82 C236,81 230,72 225,63 C219,54 211,51 204,54 C194,59 191,76 197,94 C203,111 216,118 228,115 C235,113 238,107 236,103 C233,99 225,101 218,98 C209,95 206,86 210,78 C215,71 226,73 239,75 C252,77 266,75 271,88 C277,102 275,124 269,136 C264,146 252,146 247,139 C241,143 235,145 228,145 Z" />
+        <!-- Fila inferior: I L M O -->
+        <path d="M77,242 C60,226 44,195 43,166 C42,153 52,146 64,148 C75,150 80,159 79,173 C78,192 83,212 92,226 C98,236 88,251 77,242 Z" />
+        <path d="M123,280 C96,278 85,261 88,234 C92,207 92,179 88,159 C86,148 95,143 106,145 C117,147 122,156 119,170 C116,191 114,220 116,239 C118,252 129,254 142,250 C152,246 162,249 164,259 C166,269 152,282 123,280 Z" />
+        <path d="M138,242 C129,242 126,234 127,221 C129,200 128,175 126,159 C124,148 132,143 142,145 C151,147 155,156 160,166 C164,176 170,176 174,166 C179,155 184,146 194,145 C204,144 211,152 210,165 C209,185 210,209 213,225 C215,236 209,243 199,243 C190,243 185,235 184,223 C183,212 183,200 183,191 C179,200 173,206 166,206 C159,206 155,200 151,191 C151,201 151,213 150,224 C149,235 145,242 138,242 Z" />
+        <path d="M241,266 C219,266 209,242 214,206 C220,170 239,146 260,148 C280,150 286,178 277,215 C269,248 257,266 241,266 Z M243,236 C250,236 256,222 258,203 C260,185 258,174 251,174 C244,174 238,187 236,206 C233,224 237,236 243,236 Z" />
+      </g>
+    </svg>
+  </template>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E5E5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <a href="#inicio" class="flex items-center gap-3.5 group focus:outline-none">
+          <div class="w-12 h-12 flex-shrink-0 rounded-full bg-white border border-[#E5E5E5] p-0.5 shadow-sm transition-transform duration-300 group-hover:scale-105 flex items-center justify-center overflow-hidden js-logo-slot"></div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-xl tracking-tight leading-none text-[#0A0A0A]">ALGILMO</span>
+            <span class="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#666666] mt-1">Barber Shop</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7">
+          <a href="#inicio" class="text-sm font-medium text-[#666666] hover:text-[#0A0A0A] transition-colors">Inicio</a>
+          <a href="#servicios" class="text-sm font-medium text-[#666666] hover:text-[#0A0A0A] transition-colors">Precios</a>
+          <a href="#galeria" class="text-sm font-medium text-[#666666] hover:text-[#0A0A0A] transition-colors">Galería &amp; Reels</a>
+          <a href="#agendar" class="text-sm font-medium text-[#666666] hover:text-[#0A0A0A] transition-colors">Agendar Cita</a>
+          <a href="#ubicacion" class="text-sm font-medium text-[#666666] hover:text-[#0A0A0A] transition-colors">Contacto</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-3">
+          <a href="tel:+573148957478" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-[#E5E5E5] hover:border-[#0A0A0A] text-[#0A0A0A] transition-all">
+            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+            <span>314 895 7478</span>
+          </a>
+          <a href="https://www.instagram.com/algilmo_barber?avpt=MWJmbHJ2bGVzem51Ng==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-[#E5E5E5] hover:border-[#0A0A0A] text-[#0A0A0A] transition-all">
+            <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+            <span>@algilmo_barber</span>
+          </a>
+          <button type="button" onclick="openMyBookingsModal()" class="btn-3d-light inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold">
+            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+            <span>Mis Citas</span>
+            <span id="bookings-badge" class="hidden bg-[#0A0A0A] text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+          <a href="#agendar" class="btn-3d-dark inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold">
+            <span>Reservar Turno</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-2 md:hidden">
+          <button type="button" onclick="openMyBookingsModal()" class="p-2.5 rounded-full border border-[#E5E5E5] text-[#0A0A0A] relative" aria-label="Mis Citas">
+            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+            <span id="bookings-badge-mobile" class="hidden absolute -top-1 -right-1 bg-[#0A0A0A] text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">0</span>
+          </button>
+          <button type="button" id="mobile-menu-btn" class="p-2.5 rounded-full bg-[#F5F5F5] text-[#0A0A0A]" aria-label="Abrir menú">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-[#E5E5E5] px-4 pt-2 pb-6 space-y-2">
+      <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-[#0A0A0A] hover:bg-[#F5F5F5]">Inicio</a>
+      <a href="#servicios" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-[#0A0A0A] hover:bg-[#F5F5F5]">Precios</a>
+      <a href="#galeria" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-[#0A0A0A] hover:bg-[#F5F5F5]">Galería &amp; Reels 360°</a>
+      <a href="#agendar" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-[#0A0A0A] hover:bg-[#F5F5F5]">Agendar Cita</a>
+      <a href="#ubicacion" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-[#0A0A0A] hover:bg-[#F5F5F5]">Contacto</a>
+      <div class="pt-3 grid grid-cols-2 gap-3">
+        <a href="https://wa.me/573148957478?text=Hola%20ALGILMO%20Barber%20Shop,%20quisiera%20agendar%20un%20turno" target="_blank" rel="noopener noreferrer" class="mobile-link btn-3d-light flex items-center justify-center gap-2 py-3 rounded-full text-xs font-semibold">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>314 895 7478</span>
+        </a>
+        <a href="#agendar" class="mobile-link btn-3d-dark flex items-center justify-center gap-2 py-3 rounded-full text-xs font-semibold">
+          <span>Reservar Turno</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="inicio" class="pt-28 pb-16 md:pt-36 md:pb-24 bg-white border-b border-[#E5E5E5] card-3d-stage">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <div class="lg:col-span-7 space-y-8">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F5F5] border border-[#E5E5E5]">
+            <span class="w-2 h-2 rounded-full bg-[#0A0A0A]"></span>
+            <a href="https://www.instagram.com/algilmo_barber?avpt=MWJmbHJ2bGVzem51Ng==" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold uppercase tracking-widest text-[#0A0A0A] hover:underline">@algilmo_barber • En Barbería y A Domicilio</a>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.02] text-[#0A0A0A]">
+            CORTE CON CARÁCTER. <br class="hidden sm:block" />
+            <span class="text-[#666666]">RITUAL SIN PRISA.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#666666] max-w-xl leading-relaxed">
+            Desde nuestro <strong class="text-[#0A0A0A] font-semibold">Corte Sencillo ($20.000)</strong> y <strong class="text-[#0A0A0A] font-semibold">Corte + Mascarilla ($22.000)</strong> hasta el <strong class="text-[#0A0A0A] font-semibold">Corte Premium ALGILMO ($25.000)</strong> con mascarilla facial, masaje relajante y bebida de cortesía. Atendemos con <strong class="text-[#0A0A0A] font-semibold">Miguel Gómez</strong> en barbería o a domicilio (+$10.000 COP).
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <a href="#agendar" class="btn-3d-dark inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full font-semibold text-sm">
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+              <span>Agendar mi Cita</span>
+            </a>
+            <a href="https://wa.me/573148957478?text=Hola%20ALGILMO%20Barber%20Shop,%20quisiera%20agendar%20un%20turno" target="_blank" rel="noopener noreferrer" class="btn-3d-light inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full font-semibold text-sm">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>WhatsApp 314 895 7478</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[#E5E5E5] max-w-lg">
+            <div>
+              <p class="font-display font-extrabold text-xl sm:text-2xl text-[#0A0A0A]">$20.000</p>
+              <p class="text-xs text-[#666666] mt-0.5">Corte Sencillo</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-xl sm:text-2xl text-[#0A0A0A]">$22.000</p>
+              <p class="text-xs text-[#666666] mt-0.5">Corte + Mascarilla</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-xl sm:text-2xl text-[#0A0A0A]">$25.000</p>
+              <p class="text-xs text-[#666666] mt-0.5">Premium + Masaje + Bebida</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3D Interactiva del Logo Principal -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center card-3d-stage">
+          <div data-tilt="9" class="card-3d-inner is-resetting w-full max-w-md bg-[#F5F5F5] border border-[#E5E5E5] rounded-3xl p-7 sm:p-9 flex flex-col items-center justify-between aspect-square shadow-xl">
+            <div class="spec-sheen"></div>
+
+            <div class="w-full flex items-center justify-between text-[11px] font-semibold uppercase tracking-widest text-[#666666]">
+              <span>ALGILMO • LOGO OFICIAL</span>
+              <span>MIGUEL GÓMEZ</span>
+            </div>
+
+            <div class="w-52 h-52 sm:w-60 sm:h-60 my-auto flex items-center justify-center rounded-full bg-white p-3 border border-[#E5E5E5] shadow-lg emblem-float-3d js-logo-slot"></div>
+
+            <div class="w-full bg-white border border-[#E5E5E5] rounded-2xl p-4 flex items-center justify-between shadow-sm">
+              <div>
+                <p class="text-xs font-bold text-[#0A0A0A]">Corte Premium ALGILMO</p>
+                <p class="text-[11px] text-[#666666]">Mascarilla + Masaje + Bebida</p>
+              </div>
+              <button type="button" onclick="selectServiceAndScroll('corte-premium')" class="btn-3d-dark px-4 py-2 rounded-xl text-xs font-semibold">
+                $25.000
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CATÁLOGO DE PRECIOS EN COP ==================== -->
+  <section id="servicios" class="py-20 md:py-28 bg-white card-3d-stage">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div class="space-y-3">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#666666]">Tarifas Oficiales (COP)</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-[#0A0A0A]">
+            DEL CORTE SENCILLO AL RITUAL PREMIUM
+          </h2>
+        </div>
+        <p class="text-sm text-[#666666] max-w-md">
+          Elige tu servicio en barbería ($0 extra) o a domicilio (+$10.000 COP). Todo queda calculado con claridad antes de confirmar.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- 1. Corte Sencillo — $20.000 COP -->
+        <div data-tilt="6" class="card-3d-inner is-resetting group relative bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] rounded-3xl p-8 flex flex-col justify-between shadow-sm hover:shadow-xl">
+          <div class="spec-sheen"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3.5 py-1 rounded-full bg-[#F5F5F5] text-xs font-semibold text-[#0A0A0A]">Plan 01 • Esencial</span>
+              <span class="inline-flex items-center gap-1 text-xs font-medium text-[#666666]">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> 30 min
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-[#0A0A0A] mb-2">Corte Sencillo</h3>
+            <div class="flex items-baseline gap-1.5 mb-5">
+              <span class="font-display font-extrabold text-4xl text-[#0A0A0A]">$20.000</span>
+              <span class="text-xs font-semibold text-[#666666]">COP</span>
+            </div>
+            <p class="text-sm text-[#666666] leading-relaxed mb-6">
+              Corte limpio a máquina y tijera, degradado o estilo clásico y perfilado con navaja.
+            </p>
+            <ul class="space-y-3 text-sm text-[#0A0A0A] mb-8">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#0A0A0A] mt-0.5 flex-shrink-0"></i>
+                <span>Corte limpio a máquina y tijera</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#0A0A0A] mt-0.5 flex-shrink-0"></i>
+                <span>Degradado o estilo clásico</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#0A0A0A] mt-0.5 flex-shrink-0"></i>
+                <span>Perfilado con navaja y acabado final</span>
+              </li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectServiceAndScroll('corte-sencillo')" class="btn-3d-light w-full py-4 px-5 rounded-2xl font-bold text-xs uppercase tracking-wider">
+            Agendar este plan
+          </button>
+        </div>
+
+        <!-- 2. Corte + Mascarilla — $22.000 COP -->
+        <div data-tilt="6" class="card-3d-inner is-resetting group relative bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] rounded-3xl p-8 flex flex-col justify-between shadow-sm hover:shadow-xl">
+          <div class="spec-sheen"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3.5 py-1 rounded-full bg-[#F5F5F5] text-xs font-semibold text-[#0A0A0A]">Plan 02 • Cuidado Facial</span>
+              <span class="inline-flex items-center gap-1 text-xs font-medium text-[#666666]">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> 40 min
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-[#0A0A0A] mb-2">Corte + Mascarilla</h3>
+            <div class="flex items-baseline gap-1.5 mb-5">
+              <span class="font-display font-extrabold text-4xl text-[#0A0A0A]">$22.000</span>
+              <span class="text-xs font-semibold text-[#666666]">COP</span>
+            </div>
+            <p class="text-sm text-[#666666] leading-relaxed mb-6">
+              Corte completo, perfilado con navaja y aplicación de mascarilla facial purificante.
+            </p>
+            <ul class="space-y-3 text-sm text-[#0A0A0A] mb-8">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#0A0A0A] mt-0.5 flex-shrink-0"></i>
+                <span>Corte completo + perfilado con navaja</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-[#0A0A0A] mt-0.5 flex-shrink-0"></i>
+                <span>Aplicación de mascarilla facial purificante</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#0A0A0A] mt-0.5 flex-shrink-0"></i>
+                <span>Limpieza de impurezas y acabado final</span>
+              </li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectServiceAndScroll('corte-mascarilla')" class="btn-3d-light w-full py-4 px-5 rounded-2xl font-bold text-xs uppercase tracking-wider">
+            Agendar este plan
+          </button>
+        </div>
+
+        <!-- 3. Corte Premium ALGILMO — $25.000 COP -->
+        <div data-tilt="7" class="card-3d-inner is-resetting relative bg-[#0A0A0A] text-white border-2 border-[#0A0A0A] rounded-3xl p-8 flex flex-col justify-between shadow-2xl">
+          <div class="spec-sheen"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3.5 py-1 rounded-full bg-white text-[#0A0A0A] text-xs font-bold uppercase tracking-wider">Más Popular</span>
+              <span class="inline-flex items-center gap-1 text-xs font-medium text-neutral-300">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> 50 min
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white mb-2">Corte Premium ALGILMO</h3>
+            <div class="flex items-baseline gap-1.5 mb-5">
+              <span class="font-display font-extrabold text-4xl text-white">$25.000</span>
+              <span class="text-xs font-semibold text-neutral-400">COP</span>
+            </div>
+            <p class="text-sm text-neutral-300 leading-relaxed mb-6">
+              Corte detallado, mascarilla facial, masaje relajante y bebida de cortesía incluida.
+            </p>
+            <ul class="space-y-3 text-sm text-neutral-200 mb-8">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-white mt-0.5 flex-shrink-0"></i>
+                <span>Corte detallado + perfilado con navaja</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-white mt-0.5 flex-shrink-0"></i>
+                <span>Mascarilla facial purificante</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="hand-heart" class="w-4 h-4 text-white mt-0.5 flex-shrink-0"></i>
+                <span>Masaje relajante</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="coffee" class="w-4 h-4 text-white mt-0.5 flex-shrink-0"></i>
+                <span>Bebida de cortesía incluida a elección</span>
+              </li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectServiceAndScroll('corte-premium')" class="btn-3d-light w-full py-4 px-5 rounded-2xl font-bold text-xs uppercase tracking-wider">
+            Agendar este plan
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GALERÍA MULTIMEDIA (FOTOS Y REELS 360°) ==================== -->
+  <section id="galeria" class="py-20 md:py-28 bg-[#0A0A0A] text-white card-3d-stage">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1A1A1A] border border-[#262626]">
+            <i data-lucide="camera" class="w-3.5 h-3.5 text-white"></i>
+            <span class="text-xs font-semibold uppercase tracking-widest text-neutral-200">@algilmo_barber • Trabajos Reales</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white">
+            GALERÍA DE CORTES &amp; REELS 360°
+          </h2>
+          <p class="text-sm text-neutral-400 max-w-xl">
+            Filtra por tipo de contenido y toca cualquier tarjeta para ampliarla en el visor modal. Si algún archivo local no está disponible en tu dispositivo, se muestra una tarjeta de respaldo limpia sin errores.
+          </p>
+        </div>
+
+        <a href="https://www.instagram.com/algilmo_barber?avpt=MWJmbHJ2bGVzem51Ng==" target="_blank" rel="noopener noreferrer" class="btn-3d-light inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider self-start lg:self-auto">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+          <span>Ver @algilmo_barber</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <div id="gallery-filters" class="flex flex-wrap items-center gap-3 mb-8"></div>
+      <div id="gallery-3d-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SISTEMA DE AGENDAMIENTO (BARBERÍA Y A DOMICILIO) ==================== -->
+  <section id="agendar" class="py-20 md:py-28 bg-[#F5F5F5] border-t border-[#E5E5E5] card-3d-stage">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#666666]">Reserva en Línea</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-[#0A0A0A] mt-2">
+          AGENDA TU CITA EN ALGILMO
+        </h2>
+        <p class="text-sm text-[#666666] mt-3">
+          Reserva con <strong class="text-[#0A0A0A]">Miguel Gómez</strong> en barbería ($0 extra) o a domicilio (+$10.000 COP) y envía tu comprobante <strong class="text-[#0A0A0A]">ALGILMO PASS</strong> por WhatsApp al <strong class="text-[#0A0A0A]">+57 314 895 7478</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Formulario (8 cols) -->
+        <form id="booking-form" novalidate class="lg:col-span-8 bg-white border border-[#E5E5E5] rounded-3xl p-6 sm:p-10 space-y-8 shadow-sm">
+
+          <!-- Paso 1: Modalidad de Atención -->
+          <div>
+            <label class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] mb-4">
+              <span class="w-6 h-6 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center text-[11px]">1</span>
+              <span>Modalidad de Atención</span>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" id="mode-shop-btn" onclick="setModality('barberia')"
+                class="p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 bg-[#0A0A0A] text-white border-[#0A0A0A] shadow-md">
+                <div>
+                  <p class="font-bold text-sm">En Barbería</p>
+                  <p class="text-xs text-neutral-300 mt-0.5">Atención en sede • $0 extra</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-white text-[#0A0A0A] text-[10px] font-bold uppercase">$0 Extra</span>
+              </button>
+
+              <button type="button" id="mode-home-btn" onclick="setModality('domicilio')"
+                class="p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 bg-[#F5F5F5] text-[#0A0A0A] border-[#E5E5E5] hover:border-[#0A0A0A]">
+                <div>
+                  <p class="font-bold text-sm">A Domicilio</p>
+                  <p class="text-xs text-[#666666] mt-0.5">Vamos hasta tu ubicación</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-[#0A0A0A] text-white text-[10px] font-bold uppercase">+$10.000</span>
+              </button>
+            </div>
+
+            <!-- Campos Guiados para Servicio a Domicilio -->
+            <div id="domicilio-fields" class="hidden mt-5 p-5 rounded-2xl bg-[#F5F5F5] border border-[#0A0A0A] space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#E5E5E5]">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">Detalles para Servicio a Domicilio (+$10.000 COP)</span>
+                <span class="text-[11px] font-semibold text-[#666666]">Campos obligatorios marcados con *</span>
+              </div>
+
+              <div>
+                <span class="block text-[11px] font-semibold text-[#666666] mb-2">Accesos rápidos de zona / sector:</span>
+                <div id="domicilio-zone-chips" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="dom-neighborhood" class="block text-xs font-semibold text-[#0A0A0A] mb-1.5">Barrio / Sector *</label>
+                  <input type="text" id="dom-neighborhood" placeholder="Ej. Laureles / Estadio" class="w-full px-4 py-3 rounded-xl border border-[#E5E5E5] bg-white text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]" />
+                </div>
+
+                <div>
+                  <label for="dom-property-type" class="block text-xs font-semibold text-[#0A0A0A] mb-1.5">Tipo de Lugar *</label>
+                  <select id="dom-property-type" class="w-full px-4 py-3 rounded-xl border border-[#E5E5E5] bg-white text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]">
+                    <option value="">Selecciona tipo de lugar</option>
+                    <option value="Casa">Casa</option>
+                    <option value="Apartamento / Unidad">Apartamento / Unidad</option>
+                    <option value="Oficina / Local">Oficina / Local</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="dom-address" class="block text-xs font-semibold text-[#0A0A0A] mb-1.5">Dirección Exacta *</label>
+                <input type="text" id="dom-address" placeholder="Ej. Carrera 70 # 44-18" class="w-full px-4 py-3 rounded-xl border border-[#E5E5E5] bg-white text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="dom-unit" class="block text-xs font-semibold text-[#0A0A0A] mb-1.5">Apto / Torre / Piso (Opcional)</label>
+                  <input type="text" id="dom-unit" placeholder="Ej. Torre B, Apto 502 o Piso 2" class="w-full px-4 py-3 rounded-xl border border-[#E5E5E5] bg-white text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]" />
+                </div>
+
+                <div>
+                  <label for="dom-reference" class="block text-xs font-semibold text-[#0A0A0A] mb-1.5">Punto de Referencia o Portería *</label>
+                  <input type="text" id="dom-reference" placeholder="Ej. Portería principal o frente al parque" class="w-full px-4 py-3 rounded-xl border border-[#E5E5E5] bg-white text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]" />
+                </div>
+              </div>
+
+              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-[#E5E5E5] cursor-pointer">
+                <input type="checkbox" id="dom-space-confirm" class="mt-0.5 w-4 h-4 accent-[#0A0A0A] rounded flex-shrink-0" />
+                <span class="text-xs text-[#0A0A0A] leading-relaxed">
+                  <strong>Confirmo espacio cómodo y buena luz *:</strong> Cuento con una silla o espacio cómodo y buena iluminación para realizar el servicio sin contratiempos.
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Paso 2: Plan -->
+          <div class="pt-6 border-t border-[#E5E5E5]">
+            <label class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] mb-4">
+              <span class="w-6 h-6 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center text-[11px]">2</span>
+              <span>Selecciona tu Plan</span>
+            </label>
+            <div id="service-selector-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+            <div id="drink-option-container" class="hidden mt-4 p-4 rounded-2xl bg-[#0A0A0A] text-white">
+              <div class="flex items-center gap-2 mb-2">
+                <i data-lucide="coffee" class="w-4 h-4 text-white"></i>
+                <label for="drink-choice" class="text-xs font-bold uppercase tracking-wider">Bebida de Cortesía Incluida (Corte Premium ALGILMO)</label>
+              </div>
+              <select id="drink-choice" class="w-full mt-1 px-4 py-3 rounded-xl bg-[#262626] border border-neutral-700 text-sm text-white focus:outline-none focus:border-white">
+                <option value="Agua fría / con gas">Agua fría / con gas</option>
+                <option value="Gaseosa / Bebida refrescante">Gaseosa / Bebida refrescante</option>
+                <option value="Jugo natural / Té frío">Jugo natural / Té frío</option>
+                <option value="Café / Tinto">Café / Tinto</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Paso 3: Barbero Único y Fecha -->
+          <div class="pt-6 border-t border-[#E5E5E5]">
+            <label class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] mb-4">
+              <span class="w-6 h-6 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center text-[11px]">3</span>
+              <span>Barbero y Fecha</span>
+            </label>
+
+            <div class="p-4 rounded-2xl border border-[#0A0A0A] bg-[#0A0A0A] text-white flex items-center justify-between gap-4 max-w-md mb-5">
+              <div>
+                <p class="font-bold text-sm">Miguel Gómez</p>
+                <p class="text-xs text-neutral-300 mt-0.5">Fundador &amp; Master Barber · ALGILMO</p>
+              </div>
+              <span class="w-7 h-7 rounded-full bg-white text-[#0A0A0A] flex items-center justify-center flex-shrink-0">
+                <i data-lucide="check" class="w-4 h-4"></i>
+              </span>
+            </div>
+
+            <div class="max-w-xs">
+              <label for="booking-date" class="block text-xs font-semibold text-[#666666] mb-2">Fecha de la cita</label>
+              <input type="date" id="booking-date" required class="w-full px-4 py-3.5 rounded-2xl border border-[#E5E5E5] bg-[#F5F5F5] text-sm font-medium text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:bg-white transition-all" />
+              <p class="text-[11px] text-[#666666] mt-1.5">Atención de Lunes a Sábado • Selecciona hoy o una fecha futura</p>
+            </div>
+          </div>
+
+          <!-- Paso 4: Hora -->
+          <div class="pt-6 border-t border-[#E5E5E5]">
+            <label class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] mb-2">
+              <span class="w-6 h-6 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center text-[11px]">4</span>
+              <span>Selecciona la Franja Horaria</span>
+            </label>
+            <p class="text-xs text-[#666666] mb-4">Los turnos ya agendados para Miguel Gómez en la fecha elegida se bloquean automáticamente.</p>
+            <div id="time-slots-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5"></div>
+          </div>
+
+          <!-- Paso 5: Datos del Cliente -->
+          <div class="pt-6 border-t border-[#E5E5E5]">
+            <label class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] mb-4">
+              <span class="w-6 h-6 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center text-[11px]">5</span>
+              <span>Tus Datos de Contacto</span>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="client-name" class="block text-xs font-semibold text-[#666666] mb-1.5">Nombre Completo *</label>
+                <input type="text" id="client-name" placeholder="Ej. Mateo Valencia" required class="w-full px-4 py-3.5 rounded-2xl border border-[#E5E5E5] bg-[#F5F5F5] text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:bg-white transition-all" />
+              </div>
+
+              <div>
+                <label for="client-phone" class="block text-xs font-semibold text-[#666666] mb-1.5">Teléfono / WhatsApp *</label>
+                <input type="tel" id="client-phone" placeholder="Ej. 314 895 7478" required class="w-full px-4 py-3.5 rounded-2xl border border-[#E5E5E5] bg-[#F5F5F5] text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:bg-white transition-all" />
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <label for="client-notes" class="block text-xs font-semibold text-[#666666] mb-1.5">Notas del corte (opcionales)</label>
+              <textarea id="client-notes" rows="2" placeholder="Ej. Degradado medio, cerquillo natural..." class="w-full px-4 py-3 rounded-2xl border border-[#E5E5E5] bg-[#F5F5F5] text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:bg-white transition-all"></textarea>
+            </div>
+          </div>
+
+          <div id="form-error-msg" class="hidden p-4 rounded-2xl bg-[#0A0A0A] text-white text-xs font-medium flex items-center gap-2">
+            <i data-lucide="alert-circle" class="w-4 h-4 flex-shrink-0"></i>
+            <span id="form-error-text">Completa los campos requeridos.</span>
+          </div>
+
+          <button type="submit" class="btn-3d-dark w-full py-4 px-6 rounded-full font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2.5">
+            <span>Confirmar Cita y Generar ALGILMO PASS</span>
+            <i data-lucide="ticket" class="w-4 h-4"></i>
+          </button>
+
+        </form>
+
+        <!-- Resumen Dinámico ALGILMO PASS (4 cols) -->
+        <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-4 card-3d-stage">
+          <div data-tilt="7" class="card-3d-inner is-resetting bg-[#0A0A0A] text-white rounded-3xl p-7 shadow-xl">
+            <div class="spec-sheen"></div>
+            <div class="flex items-center justify-between pb-5 border-b border-[#262626]">
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-neutral-400">Resumen en Vivo</p>
+                <h3 class="font-display font-bold text-xl text-white mt-0.5">ALGILMO PASS</h3>
+              </div>
+              <div class="w-11 h-11 rounded-full bg-white p-0.5 flex items-center justify-center js-logo-slot"></div>
+            </div>
+
+            <div class="py-6 space-y-3 text-sm">
+              <div class="flex justify-between items-center">
+                <span class="text-neutral-400 text-xs">Modalidad</span>
+                <span id="summary-modality" class="font-semibold text-white">En Barbería</span>
+              </div>
+              <div id="summary-domicilio-box" class="hidden p-3 rounded-xl bg-[#161616] border border-[#262626] space-y-1 text-xs">
+                <p class="text-white font-semibold" id="summary-dom-location">Barrio y dirección por completar</p>
+                <p class="text-neutral-400" id="summary-dom-details">Lugar • Referencia • Espacio</p>
+              </div>
+              <div class="flex justify-between items-start gap-4">
+                <span class="text-neutral-400 text-xs">Servicio</span>
+                <span id="summary-service" class="font-semibold text-right text-white">Corte Sencillo</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-neutral-400 text-xs">Duración</span>
+                <span id="summary-duration" class="font-medium text-neutral-200">30 min</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-neutral-400 text-xs">Barbero</span>
+                <span class="font-medium text-neutral-200">Miguel Gómez</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-neutral-400 text-xs">Fecha y Hora</span>
+                <span id="summary-datetime" class="font-medium text-neutral-200">Por definir</span>
+              </div>
+              <div id="summary-drink-row" class="hidden flex justify-between items-center pt-2 border-t border-[#262626]">
+                <span class="text-neutral-400 text-xs">Bebida de Cortesía</span>
+                <span id="summary-drink" class="font-semibold text-xs text-white">Agua fría / con gas</span>
+              </div>
+              <div class="flex justify-between items-center pt-2 border-t border-[#262626]">
+                <span class="text-neutral-400 text-xs">Subtotal Servicio</span>
+                <span id="summary-subtotal" class="font-semibold text-xs text-neutral-200">$20.000</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-neutral-400 text-xs">Recargo Domicilio</span>
+                <span id="summary-extra" class="font-semibold text-xs text-white">$0</span>
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-[#262626] flex items-baseline justify-between">
+              <span class="text-xs uppercase tracking-wider text-neutral-400">Total Estimado</span>
+              <div>
+                <span id="summary-price" class="font-display font-extrabold text-3xl text-white">$20.000</span>
+                <span class="text-xs text-neutral-400 ml-1">COP</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#E5E5E5] rounded-2xl p-4 flex items-start gap-3">
+            <i data-lucide="shield-check" class="w-5 h-5 text-[#0A0A0A] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs text-[#666666] leading-relaxed">
+              Envío directo por WhatsApp al <strong class="text-[#0A0A0A]">+57 314 895 7478</strong> e Instagram <strong class="text-[#0A0A0A]">@algilmo_barber</strong>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACTO ==================== -->
+  <section id="ubicacion" class="py-20 bg-white border-t border-[#E5E5E5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <div class="p-7 rounded-3xl bg-[#F5F5F5] border border-[#E5E5E5] space-y-3">
+          <div class="w-10 h-10 rounded-2xl bg-[#0A0A0A] text-white flex items-center justify-center">
+            <i data-lucide="scissors" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-[#0A0A0A]">ALGILMO Barber Shop</h3>
+          <p class="text-sm text-[#666666] leading-relaxed">
+            Atención con Miguel Gómez en barbería ($0 extra) o a domicilio (+$10.000 COP).
+          </p>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-[#F5F5F5] border border-[#E5E5E5] space-y-3">
+          <div class="w-10 h-10 rounded-2xl bg-[#0A0A0A] text-white flex items-center justify-center">
+            <i data-lucide="clock" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-[#0A0A0A]">Horario de Atención</h3>
+          <p class="text-sm text-[#666666] leading-relaxed">
+            Lunes a Sábado: 09:00 AM – 07:30 PM<br />
+            Turnos programados cada 90 min
+          </p>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-[#F5F5F5] border border-[#E5E5E5] space-y-3">
+          <div class="w-10 h-10 rounded-2xl bg-[#0A0A0A] text-white flex items-center justify-center">
+            <i data-lucide="phone-call" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-[#0A0A0A]">Contacto Oficial</h3>
+          <p class="text-sm text-[#666666] leading-relaxed">
+            WhatsApp: <a href="https://wa.me/573148957478?text=Hola%20ALGILMO%20Barber%20Shop" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#0A0A0A] underline">+57 314 895 7478</a><br />
+            Teléfono: <a href="tel:+573148957478" class="font-semibold text-[#0A0A0A] underline">314 895 7478</a><br />
+            Instagram: <a href="https://www.instagram.com/algilmo_barber?avpt=MWJmbHJ2bGVzem51Ng==" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#0A0A0A] underline">@algilmo_barber</a>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BARRA RÁPIDA MÓVIL (ANDROID & APPLE SAFE AREA) ==================== -->
+  <nav aria-label="Accesos rápidos móviles" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E5E5E5] px-3 pt-2.5 safe-bottom-bar">
+    <div class="max-w-md mx-auto grid grid-cols-3 gap-2">
+      <a href="#agendar" class="btn-3d-dark py-2.5 px-3 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5">
+        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+        <span>Agendar</span>
+      </a>
+      <a href="https://wa.me/573148957478?text=Hola%20ALGILMO%20Barber%20Shop,%20quisiera%20agendar%20un%20turno" target="_blank" rel="noopener noreferrer" class="btn-3d-light py-2.5 px-3 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5">
+        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+        <span>WhatsApp</span>
+      </a>
+      <a href="https://www.instagram.com/algilmo_barber?avpt=MWJmbHJ2bGVzem51Ng==" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] text-[#0A0A0A] text-[11px] font-bold flex items-center justify-center gap-1.5">
+        <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+        <span>Instagram</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#0A0A0A] text-white py-12 pb-24 md:pb-12 border-t border-[#262626]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-white p-0.5 flex items-center justify-center js-logo-slot"></div>
+        <span class="font-display font-bold text-base tracking-tight">ALGILMO BARBER SHOP</span>
+      </div>
+
+      <p class="text-xs text-neutral-400 text-center">
+        © <span id="current-year">2026</span> ALGILMO Barber Shop • Miguel Gómez
+      </p>
+
+      <div class="flex items-center gap-4 text-xs font-medium text-neutral-300">
+        <a href="https://www.instagram.com/algilmo_barber?avpt=MWJmbHJ2bGVzem51Ng==" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Instagram</a>
+        <span>•</span>
+        <a href="https://wa.me/573148957478?text=Hola%20ALGILMO%20Barber%20Shop" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp 314 895 7478</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== COMPROBANTE DIGITAL ALGILMO PASS ==================== -->
+  <div id="ticket-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-[#0A0A0A] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-[#E5E5E5]">
+      <div class="bg-[#0A0A0A] text-white p-6 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-white p-0.5 flex items-center justify-center js-logo-slot"></div>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Comprobante Digital</span>
+            <h3 class="font-display font-extrabold text-xl tracking-tight">ALGILMO PASS</h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeTicketModal()" class="p-2 rounded-full bg-[#262626] text-white hover:bg-neutral-700" aria-label="Cerrar comprobante">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="flex items-center justify-between p-4 rounded-2xl bg-[#F5F5F5] border border-[#E5E5E5]">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#666666]">Código de Reserva</p>
+            <p id="ticket-code" class="font-display font-extrabold text-2xl tracking-wider text-[#0A0A0A]">ALG-0000</p>
+          </div>
+          <button type="button" id="copy-code-btn" onclick="copyTicketCode()" class="btn-3d-light px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copiar</span>
+          </button>
+        </div>
+
+        <div class="space-y-2.5 text-sm border-t border-b border-[#E5E5E5] py-4">
+          <div class="flex justify-between">
+            <span class="text-[#666666]">Cliente</span>
+            <span id="ticket-client" class="font-semibold text-[#0A0A0A]">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#666666]">Modalidad</span>
+            <span id="ticket-modality" class="font-semibold text-[#0A0A0A]">En Barbería</span>
+          </div>
+          <div id="ticket-domicilio-row" class="hidden pt-2 border-t border-[#E5E5E5] space-y-1">
+            <span class="text-[#666666] text-xs block">Dirección y Detalles de Domicilio</span>
+            <span id="ticket-domicilio-info" class="font-semibold text-xs text-[#0A0A0A] block">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#666666]">Servicio</span>
+            <span id="ticket-service" class="font-semibold text-[#0A0A0A]">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#666666]">Barbero</span>
+            <span class="font-semibold text-[#0A0A0A]">Miguel Gómez</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#666666]">Fecha y Hora</span>
+            <span id="ticket-datetime" class="font-semibold text-[#0A0A0A]">—</span>
+          </div>
+          <div id="ticket-drink-row" class="hidden flex justify-between">
+            <span class="text-[#666666]">Bebida de Cortesía</span>
+            <span id="ticket-drink" class="font-semibold text-[#0A0A0A]">—</span>
+          </div>
+          <div class="flex justify-between pt-2 border-t border-[#E5E5E5]">
+            <span class="font-bold text-[#0A0A0A]">Total Estimado</span>
+            <span id="ticket-price" class="font-display font-extrabold text-lg text-[#0A0A0A]">$0 COP</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <a id="whatsapp-share-btn" href="https://wa.me/573148957478" target="_blank" rel="noopener noreferrer" class="btn-3d-dark py-3.5 px-4 rounded-2xl text-xs font-bold flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Enviar a WhatsApp</span>
+          </a>
+          <button type="button" onclick="closeTicketModal()" class="btn-3d-light py-3.5 px-4 rounded-2xl text-xs font-semibold">
+            Listo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VISOR MODAL LIGHTBOX ==================== -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightboxModal()">
+    <div class="bg-[#121212] text-white border border-[#262626] rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="p-4 border-b border-[#262626] flex items-center justify-between gap-3">
+        <div>
+          <span id="lightbox-badge" class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">GALERÍA</span>
+          <h3 id="lightbox-title" class="font-display font-bold text-lg text-white">Corte ALGILMO</h3>
+        </div>
+        <button type="button" onclick="closeLightboxModal()" class="p-2 rounded-full bg-[#262626] text-white hover:bg-neutral-700" aria-label="Cerrar visor">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="lightbox-media-box" class="bg-black flex items-center justify-center max-h-[68vh] overflow-hidden"></div>
+      <div class="p-4 flex items-center justify-between gap-4">
+        <p id="lightbox-desc" class="text-xs text-neutral-300"></p>
+        <a href="#agendar" onclick="closeLightboxModal()" class="btn-3d-light px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap">
+          Agendar Este Estilo
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL MIS CITAS ==================== -->
+  <div id="my-bookings-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-[#0A0A0A] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#E5E5E5]">
+      <div class="p-6 border-b border-[#E5E5E5] flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-xl text-[#0A0A0A]">Mis Citas Guardadas</h3>
+          <p class="text-xs text-[#666666]">Consulta, reenvía por WhatsApp o cancela tus citas</p>
+        </div>
+        <button type="button" onclick="closeMyBookingsModal()" class="p-2 rounded-full bg-[#F5F5F5] text-[#0A0A0A] hover:bg-neutral-200" aria-label="Cerrar mis citas">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="my-bookings-list" class="p-6 max-h-[60vh] overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT PRINCIPAL DEFENSIVO ==================== -->
+  <script>
+    var DOMICILIO_FEE = 10000;
+    var BARBER_NAME = 'Miguel Gómez';
+    var STORAGE_KEY = 'algilmo_bookings_v2';
+
+    var ZONE_CHIPS = [
+      'Laureles / Estadio',
+      'Centro / La Central',
+      'Belén',
+      'Robledo / Córdoba',
+      'Bello / Envigado / Itagüí'
+    ];
+
+    var SERVICES = [
+      { id: 'corte-sencillo', name: 'Corte Sencillo', price: 20000, duration: 30, hasDrink: false },
+      { id: 'corte-mascarilla', name: 'Corte + Mascarilla', price: 22000, duration: 40, hasDrink: false },
+      { id: 'corte-premium', name: 'Corte Premium ALGILMO', price: 25000, duration: 50, hasDrink: true }
+    ];
+
+    var TIME_SLOTS = [
+      '09:00 AM',
+      '10:30 AM',
+      '01:00 PM',
+      '02:30 PM',
+      '04:00 PM',
+      '05:30 PM'
+    ];
+
+    var GALLERY_ITEMS = [
+      {
+        id: 'cut-1',
+        title: 'Low Taper & Cerquillo Limpio',
+        category: 'Fotos',
+        badge: 'Foto • Low Taper',
+        description: 'Degradado bajo pulido con marcación geométrica definida por Miguel Gómez.',
+        mediaType: 'image',
+        mediaSrc: 'WhatsApp Image 2026-12-06 at 2.36.10 PM.jpeg'
+      },
+      {
+        id: 'cut-2',
+        title: 'Mid Fade con Línea Lateral',
+        category: 'Fotos',
+        badge: 'Foto • Mid Fade',
+        description: 'Desvanecido medio con raya marcada y acabado natural en la parte superior.',
+        mediaType: 'image',
+        mediaSrc: 'WhatsApp Image 2026-12-06 at 2.36.07 PM.jpeg'
+      },
+      {
+        id: 'cut-3',
+        title: 'Skin Fade Texturizado',
+        category: 'Fotos',
+        badge: 'Foto • Skin Fade',
+        description: 'Degradado a piel con transición suave y volumen limpio.',
+        mediaType: 'image',
+        mediaSrc: 'WhatsApp Image 2026-12-06 at 2.29.54 PM.jpeg'
+      },
+      {
+        id: 'reel-1',
+        title: 'Mullet Taper 360° con Volumen',
+        category: 'Videos',
+        badge: 'REEL 360°',
+        description: 'Recorrido 360° mostrando taper lateral, textura y caída posterior.',
+        mediaType: 'video',
+        mediaSrc: 'WhatsApp Video 2026-12-06 at 2.35.29 PM.mp4'
+      },
+      {
+        id: 'reel-2',
+        title: 'Mid Fade & Terminación en V',
+        category: 'Videos',
+        badge: 'REEL 360°',
+        description: 'Terminación trasera en V con degradado limpio y perfilado de contorno.',
+        mediaType: 'video',
+        mediaSrc: 'WhatsApp Video 2026-12-06 at 2.31.08 PM.mp4'
+      }
+    ];
+
+    var state = {
+      modality: 'barberia',
+      serviceId: 'corte-sencillo',
+      date: '',
+      time: '',
+      drink: 'Agua fría / con gas',
+      galleryFilter: 'Todos'
+    };
+
+    function safeRun(fn, label) {
+      try {
+        return fn();
+      } catch (err) {
+        if (window.console && console.warn) {
+          console.warn('[ALGILMO safe fallback - ' + (label || 'op') + ']:', err);
+        }
+        return undefined;
+      }
+    }
+
+    function refreshIcons() {
+      safeRun(function () {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }, 'refreshIcons');
+    }
+
+    function formatCOP(num) {
+      var val = Number(num) || 0;
+      return '$' + val.toLocaleString('es-CO');
+    }
+
+    function hydrateLogos() {
+      safeRun(function () {
+        var tpl = document.getElementById('algilmo-logo-template');
+        if (!tpl) return;
+        var slots = document.querySelectorAll('.js-logo-slot');
+        for (var i = 0; i < slots.length; i++) {
+          slots[i].innerHTML = '';
+          if (tpl.content && tpl.content.cloneNode) {
+            slots[i].appendChild(tpl.content.cloneNode(true));
+          } else {
+            slots[i].innerHTML = tpl.innerHTML;
+          }
+        }
+      }, 'hydrateLogos');
+    }
+
+    function initApp() {
+      safeRun(function () {
+        var yr = document.getElementById('current-year');
+        if (yr) yr.textContent = String(new Date().getFullYear());
+
+        hydrateLogos();
+        setupMobileMenu();
+        bindPressFeedback();
+        renderZoneChips();
+        setupDateAndSlots();
+        renderServices();
+        renderTimeSlots();
+        renderGalleryFilters();
+        renderGalleryGrid();
+        updateSummary();
+        updateBookingsBadge();
+        bindFormListeners();
+        bind3DTilt();
+        refreshIcons();
+      }, 'initApp');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+
+    function bindPressFeedback() {
+      safeRun(function () {
+        var buttons = document.querySelectorAll('.btn-3d-dark, .btn-3d-light');
+        for (var i = 0; i < buttons.length; i++) {
+          (function (btn) {
+            if (btn.dataset.pressBound === '1') return;
+            btn.dataset.pressBound = '1';
+            var pressOn = function () { btn.classList.add('is-pressed'); };
+            var pressOff = function () { btn.classList.remove('is-pressed'); };
+            btn.addEventListener('pointerdown', pressOn, { passive: true });
+            btn.addEventListener('pointerup', pressOff, { passive: true });
+            btn.addEventListener('pointercancel', pressOff, { passive: true });
+            btn.addEventListener('pointerleave', pressOff, { passive: true });
+            btn.addEventListener('touchstart', pressOn, { passive: true });
+            btn.addEventListener('touchend', pressOff, { passive: true });
+            btn.addEventListener('touchcancel', pressOff, { passive: true });
+          })(buttons[i]);
+        }
+      }, 'bindPressFeedback');
+    }
+
+    function setupMobileMenu() {
+      safeRun(function () {
+        var btn = document.getElementById('mobile-menu-btn');
+        var menu = document.getElementById('mobile-menu');
+        if (!btn || !menu) return;
+        btn.addEventListener('click', function () {
+          menu.classList.toggle('hidden');
+        });
+        var links = document.querySelectorAll('.mobile-link');
+        for (var i = 0; i < links.length; i++) {
+          links[i].addEventListener('click', function () {
+            menu.classList.add('hidden');
+          });
+        }
+      }, 'setupMobileMenu');
+    }
+
+    function bind3DTilt() {
+      safeRun(function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+        var cards = document.querySelectorAll('.card-3d-inner');
+        for (var i = 0; i < cards.length; i++) {
+          (function (card) {
+            if (card.dataset.tiltBound === '1') return;
+            card.dataset.tiltBound = '1';
+            var maxDeg = parseFloat(card.dataset.tilt || '6');
+            var sheen = card.querySelector('.spec-sheen');
+            var startX = 0;
+            var startY = 0;
+
+            var applyTilt = function (clientX, clientY) {
+              var rect = card.getBoundingClientRect();
+              if (!rect.width || !rect.height) return;
+              var x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+              var y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+              var nx = (x / rect.width) * 2 - 1;
+              var ny = (y / rect.height) * 2 - 1;
+
+              card.classList.remove('is-resetting');
+              card.style.setProperty('--rx', (-ny * maxDeg).toFixed(2) + 'deg');
+              card.style.setProperty('--ry', (nx * maxDeg).toFixed(2) + 'deg');
+              card.style.setProperty('--sc', '1.012');
+
+              if (sheen) {
+                sheen.style.setProperty('--gx', ((x / rect.width) * 100).toFixed(1) + '%');
+                sheen.style.setProperty('--gy', ((y / rect.height) * 100).toFixed(1) + '%');
+                sheen.style.setProperty('--go', '1');
+              }
+            };
+
+            var resetTilt = function () {
+              card.classList.add('is-resetting');
+              card.style.setProperty('--rx', '0deg');
+              card.style.setProperty('--ry', '0deg');
+              card.style.setProperty('--sc', '1');
+              if (sheen) sheen.style.setProperty('--go', '0');
+            };
+
+            card.addEventListener('mousemove', function (e) {
+              applyTilt(e.clientX, e.clientY);
+            });
+            card.addEventListener('mouseleave', resetTilt);
+            card.addEventListener('touchstart', function (e) {
+              if (e.touches && e.touches[0]) {
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+              }
+            }, { passive: true });
+            card.addEventListener('touchmove', function (e) {
+              if (!e.touches || !e.touches[0]) return;
+              var dx = Math.abs(e.touches[0].clientX - startX);
+              var dy = Math.abs(e.touches[0].clientY - startY);
+              if (dy > dx + 8) {
+                resetTilt();
+                return;
+              }
+              applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            card.addEventListener('touchend', resetTilt, { passive: true });
+            card.addEventListener('touchcancel', resetTilt, { passive: true });
+          })(cards[i]);
+        }
+      }, 'bind3DTilt');
+    }
+
+    function renderZoneChips() {
+      safeRun(function () {
+        var container = document.getElementById('domicilio-zone-chips');
+        if (!container) return;
+        container.innerHTML = ZONE_CHIPS.map(function (zone) {
+          var safeZone = zone.replace(/'/g, "\\'");
+          return '<button type="button" onclick="applyZoneChip(\'' + safeZone + '\')" class="px-3 py-1.5 rounded-full bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] text-[11px] font-semibold text-[#0A0A0A] transition-colors">' + zone + '</button>';
+        }).join('');
+      }, 'renderZoneChips');
+    }
+
+    function applyZoneChip(zoneName) {
+      safeRun(function () {
+        var input = document.getElementById('dom-neighborhood');
+        if (input) {
+          input.value = zoneName;
+          input.focus();
+        }
+        hideFormError();
+        updateSummary();
+      }, 'applyZoneChip');
+    }
+
+    function setModality(mode) {
+      safeRun(function () {
+        state.modality = mode === 'domicilio' ? 'domicilio' : 'barberia';
+        var shopBtn = document.getElementById('mode-shop-btn');
+        var homeBtn = document.getElementById('mode-home-btn');
+        var domFields = document.getElementById('domicilio-fields');
+
+        if (state.modality === 'domicilio') {
+          homeBtn.className = 'p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 bg-[#0A0A0A] text-white border-[#0A0A0A] shadow-md';
+          homeBtn.querySelectorAll('p')[1].className = 'text-xs text-neutral-300 mt-0.5';
+          shopBtn.className = 'p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 bg-[#F5F5F5] text-[#0A0A0A] border-[#E5E5E5] hover:border-[#0A0A0A]';
+          shopBtn.querySelectorAll('p')[1].className = 'text-xs text-[#666666] mt-0.5';
+          domFields.classList.remove('hidden');
+        } else {
+          shopBtn.className = 'p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 bg-[#0A0A0A] text-white border-[#0A0A0A] shadow-md';
+          shopBtn.querySelectorAll('p')[1].className = 'text-xs text-neutral-300 mt-0.5';
+          homeBtn.className = 'p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 bg-[#F5F5F5] text-[#0A0A0A] border-[#E5E5E5] hover:border-[#0A0A0A]';
+          homeBtn.querySelectorAll('p')[1].className = 'text-xs text-[#666666] mt-0.5';
+          domFields.classList.add('hidden');
+        }
+
+        hideFormError();
+        updateSummary();
+      }, 'setModality');
+    }
+
+    function renderServices() {
+      safeRun(function () {
+        var container = document.getElementById('service-selector-grid');
+        if (!container) return;
+        container.innerHTML = SERVICES.map(function (srv) {
+          var active = srv.id === state.serviceId;
+          return (
+            '<button type="button" onclick="selectService(\'' + srv.id + '\')" ' +
+            'class="p-4 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2 ' +
+            (active
+              ? 'bg-[#0A0A0A] text-white border-[#0A0A0A] shadow-md'
+              : 'bg-[#F5F5F5] text-[#0A0A0A] border-[#E5E5E5] hover:border-[#0A0A0A]') + '">' +
+            '<span class="text-xs font-bold leading-snug">' + srv.name + '</span>' +
+            '<span class="font-display font-extrabold text-base">' + formatCOP(srv.price) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }, 'renderServices');
+    }
+
+    function selectService(id) {
+      state.serviceId = id;
+      renderServices();
+      updateSummary();
+    }
+
+    function selectServiceAndScroll(id) {
+      selectService(id);
+      var target = document.getElementById('agendar');
+      if (target && typeof target.scrollIntoView === 'function') {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function getTodayDateString() {
+      var now = new Date();
+      var yyyy = now.getFullYear();
+      var mm = String(now.getMonth() + 1).padStart(2, '0');
+      var dd = String(now.getDate()).padStart(2, '0');
+      return yyyy + '-' + mm + '-' + dd;
+    }
+
+    function setupDateAndSlots() {
+      safeRun(function () {
+        var dateInput = document.getElementById('booking-date');
+        if (!dateInput) return;
+        var todayStr = getTodayDateString();
+        dateInput.min = todayStr;
+        dateInput.value = todayStr;
+        state.date = todayStr;
+
+        dateInput.addEventListener('change', function (e) {
+          var chosen = e.target.value;
+          var minAllowed = getTodayDateString();
+          if (!chosen || chosen < minAllowed) {
+            chosen = minAllowed;
+            e.target.value = minAllowed;
+          }
+          state.date = chosen;
+          state.time = '';
+          hideFormError();
+          renderTimeSlots();
+          updateSummary();
+        });
+      }, 'setupDateAndSlots');
+    }
+
+    function getBookings() {
+      return safeRun(function () {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        var parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      }, 'getBookings') || [];
+    }
+
+    function saveBookings(list) {
+      safeRun(function () {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }, 'saveBookings');
+    }
+
+    function renderTimeSlots() {
+      safeRun(function () {
+        var container = document.getElementById('time-slots-grid');
+        if (!container) return;
+        var bookings = getBookings();
+        var takenMap = {};
+        for (var i = 0; i < bookings.length; i++) {
+          if (bookings[i] && bookings[i].date === state.date && bookings[i].time) {
+            takenMap[bookings[i].time] = true;
+          }
+        }
+
+        container.innerHTML = TIME_SLOTS.map(function (slot) {
+          if (takenMap[slot]) {
+            return (
+              '<button type="button" disabled aria-disabled="true" class="py-3 px-2 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] text-[#666666]/60 text-xs font-medium cursor-not-allowed">' +
+              '<span class="line-through">' + slot + '</span>' +
+              '</button>'
+            );
+          }
+          var selected = state.time === slot;
+          return (
+            '<button type="button" onclick="selectTime(\'' + slot + '\')" ' +
+            'class="py-3 px-2 rounded-xl border text-xs font-semibold transition-all ' +
+            (selected
+              ? 'bg-[#0A0A0A] text-white border-[#0A0A0A] shadow-sm'
+              : 'bg-white text-[#0A0A0A] border-[#E5E5E5] hover:border-[#0A0A0A]') + '">' +
+            slot +
+            '</button>'
+          );
+        }).join('');
+      }, 'renderTimeSlots');
+    }
+
+    function selectTime(slot) {
+      state.time = slot;
+      hideFormError();
+      renderTimeSlots();
+      updateSummary();
+    }
+
+    function readDomicilioInputs() {
+      var nEl = document.getElementById('dom-neighborhood');
+      var pEl = document.getElementById('dom-property-type');
+      var aEl = document.getElementById('dom-address');
+      var uEl = document.getElementById('dom-unit');
+      var rEl = document.getElementById('dom-reference');
+      var cEl = document.getElementById('dom-space-confirm');
+
+      return {
+        neighborhood: nEl ? nEl.value.trim() : '',
+        propertyType: pEl ? pEl.value.trim() : '',
+        address: aEl ? aEl.value.trim() : '',
+        unit: uEl ? uEl.value.trim() : '',
+        reference: rEl ? rEl.value.trim() : '',
+        spaceConfirmed: cEl ? Boolean(cEl.checked) : false
+      };
+    }
+
+    function bindFormListeners() {
+      safeRun(function () {
+        var drinkSel = document.getElementById('drink-choice');
+        if (drinkSel) {
+          drinkSel.addEventListener('change', function (e) {
+            state.drink = e.target.value;
+            updateSummary();
+          });
+        }
+
+        var ids = ['dom-neighborhood', 'dom-property-type', 'dom-address', 'dom-unit', 'dom-reference', 'dom-space-confirm'];
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById(ids[i]);
+          if (el) {
+            el.addEventListener('input', updateSummary);
+            el.addEventListener('change', updateSummary);
+          }
+        }
+
+        var form = document.getElementById('booking-form');
+        if (form) {
+          form.addEventListener('submit', handleBookingSubmit);
+        }
+      }, 'bindFormListeners');
+    }
+
+    function updateSummary() {
+      safeRun(function () {
+        var srv = SERVICES[0];
+        for (var i = 0; i < SERVICES.length; i++) {
+          if (SERVICES[i].id === state.serviceId) {
+            srv = SERVICES[i];
+            break;
+          }
+        }
+
+        var isHome = state.modality === 'domicilio';
+        var extra = isHome ? DOMICILIO_FEE : 0;
+        var total = srv.price + extra;
+
+        document.getElementById('summary-modality').textContent = isHome ? 'A Domicilio' : 'En Barbería';
+        document.getElementById('summary-service').textContent = srv.name;
+        document.getElementById('summary-duration').textContent = srv.duration + ' min';
+        document.getElementById('summary-datetime').textContent =
+          state.date && state.time ? (state.date + ' • ' + state.time) : (state.date || 'Por definir');
+        document.getElementById('summary-subtotal').textContent = formatCOP(srv.price);
+        document.getElementById('summary-extra').textContent = isHome ? ('+' + formatCOP(extra)) : '$0';
+        document.getElementById('summary-price').textContent = formatCOP(total);
+
+        var drinkBox = document.getElementById('drink-option-container');
+        var drinkRow = document.getElementById('summary-drink-row');
+        if (srv.hasDrink) {
+          drinkBox.classList.remove('hidden');
+          drinkRow.classList.remove('hidden');
+          document.getElementById('summary-drink').textContent = state.drink;
+        } else {
+          drinkBox.classList.add('hidden');
+          drinkRow.classList.add('hidden');
+        }
+
+        var domBox = document.getElementById('summary-domicilio-box');
+        if (isHome) {
+          var dom = readDomicilioInputs();
+          domBox.classList.remove('hidden');
+          var locParts = [];
+          if (dom.neighborhood) locParts.push(dom.neighborhood);
+          if (dom.address) locParts.push(dom.address);
+          document.getElementById('summary-dom-location').textContent =
+            locParts.length ? locParts.join(' — ') : 'Barrio y dirección por completar';
+
+          var detailParts = [];
+          if (dom.propertyType) detailParts.push(dom.propertyType + (dom.unit ? ' (' + dom.unit + ')' : ''));
+          if (dom.reference) detailParts.push('Ref: ' + dom.reference);
+          detailParts.push(dom.spaceConfirmed ? 'Espacio y luz confirmados' : 'Espacio y luz sin confirmar');
+          document.getElementById('summary-dom-details').textContent = detailParts.join(' • ');
+        } else {
+          domBox.classList.add('hidden');
+        }
+      }, 'updateSummary');
+    }
+
+    function showFormError(msg) {
+      var box = document.getElementById('form-error-msg');
+      var txt = document.getElementById('form-error-text');
+      if (txt) txt.textContent = msg;
+      if (box) box.classList.remove('hidden');
+    }
+
+    function hideFormError() {
+      var box = document.getElementById('form-error-msg');
+      if (box) box.classList.add('hidden');
+    }
+
+    function handleBookingSubmit(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      safeRun(function () {
+        var srv = SERVICES[0];
+        for (var i = 0; i < SERVICES.length; i++) {
+          if (SERVICES[i].id === state.serviceId) {
+            srv = SERVICES[i];
+            break;
+          }
+        }
+
+        var nameEl = document.getElementById('client-name');
+        var phoneEl = document.getElementById('client-phone');
+        var notesEl = document.getElementById('client-notes');
+        var clientName = nameEl ? nameEl.value.trim() : '';
+        var clientPhone = phoneEl ? phoneEl.value.trim() : '';
+        var notes = notesEl ? notesEl.value.trim() : '';
+        var isHome = state.modality === 'domicilio';
+        var dom = readDomicilioInputs();
+
+        if (isHome) {
+          if (!dom.neighborhood) {
+            showFormError('Indica el barrio o sector para el servicio a domicilio.');
+            return;
+          }
+          if (!dom.propertyType) {
+            showFormError('Selecciona el tipo de lugar (Casa, Apartamento / Unidad u Oficina / Local).');
+            return;
+          }
+          if (!dom.address) {
+            showFormError('Ingresa la dirección exacta para el servicio a domicilio.');
+            return;
+          }
+          if (!dom.reference) {
+            showFormError('Escribe un punto de referencia o portería para ubicar tu domicilio.');
+            return;
+          }
+          if (!dom.spaceConfirmed) {
+            showFormError('Marca la casilla confirmando que cuentas con silla o espacio cómodo y buena iluminación.');
+            return;
+          }
+        }
+
+        var minDate = getTodayDateString();
+        if (!state.date || state.date < minDate) {
+          showFormError('Selecciona una fecha válida desde hoy en adelante.');
+          return;
+        }
+
+        if (!state.time) {
+          showFormError('Selecciona una franja horaria disponible antes de confirmar.');
+          return;
+        }
+
+        var currentBookings = getBookings();
+        for (var j = 0; j < currentBookings.length; j++) {
+          if (currentBookings[j].date === state.date && currentBookings[j].time === state.time) {
+            showFormError('Ese horario acaba de ocuparse para la fecha elegida. Selecciona otra hora.');
+            renderTimeSlots();
+            return;
+          }
+        }
+
+        if (!clientName || !clientPhone) {
+          showFormError('Completa tu nombre completo y número de teléfono / WhatsApp.');
+          return;
+        }
+
+        hideFormError();
+        var code = 'ALG-' + Math.floor(1000 + Math.random() * 9000);
+        var total = srv.price + (isHome ? DOMICILIO_FEE : 0);
+
+        var record = {
+          code: code,
+          modality: isHome ? 'A Domicilio' : 'En Barbería',
+          domicilio: isHome ? dom : null,
+          clientName: clientName,
+          clientPhone: clientPhone,
+          serviceName: srv.name,
+          barberName: BARBER_NAME,
+          date: state.date,
+          time: state.time,
+          drink: srv.hasDrink ? state.drink : null,
+          notes: notes,
+          subtotalFormatted: formatCOP(srv.price),
+          extraFormatted: isHome ? formatCOP(DOMICILIO_FEE) : '$0',
+          totalFormatted: formatCOP(total)
+        };
+
+        currentBookings.unshift(record);
+        saveBookings(currentBookings);
+
+        updateBookingsBadge();
+        showTicketModal(record);
+
+        state.time = '';
+        renderTimeSlots();
+        updateSummary();
+      }, 'handleBookingSubmit');
+    }
+
+    function formatDomicilioText(dom) {
+      if (!dom) return '';
+      var parts = [
+        dom.neighborhood,
+        dom.address,
+        dom.propertyType + (dom.unit ? ' (' + dom.unit + ')' : ''),
+        'Ref: ' + dom.reference,
+        dom.spaceConfirmed ? 'Espacio y luz confirmados' : ''
+      ];
+      return parts.filter(Boolean).join(' • ');
+    }
+
+    function buildWhatsAppMessage(rec) {
+      var isHome = rec.modality === 'A Domicilio' && rec.domicilio;
+      var lines = [
+        'Hola ALGILMO Barber Shop, solicito confirmar mi cita *' + rec.code + '*:',
+        '• *Cliente:* ' + rec.clientName + ' (' + rec.clientPhone + ')',
+        '• *Modalidad:* ' + rec.modality,
+        '• *Servicio:* ' + rec.serviceName + ' (' + (rec.subtotalFormatted || '') + ')',
+        '• *Barbero:* ' + rec.barberName,
+        '• *Fecha y Hora:* ' + rec.date + ' a las ' + rec.time
+      ];
+
+      if (isHome) {
+        lines.push('• *Barrio/Sector:* ' + rec.domicilio.neighborhood);
+        lines.push('• *Tipo de Lugar:* ' + rec.domicilio.propertyType + (rec.domicilio.unit ? ' (' + rec.domicilio.unit + ')' : ''));
+        lines.push('• *Dirección:* ' + rec.domicilio.address);
+        lines.push('• *Referencia/Portería:* ' + rec.domicilio.reference);
+        lines.push('• *Espacio y Luz:* Confirmado');
+        lines.push('• *Recargo Domicilio:* +' + formatCOP(DOMICILIO_FEE));
+      }
+
+      if (rec.drink) {
+        lines.push('• *Bebida de Cortesía:* ' + rec.drink);
+      }
+      if (rec.notes) {
+        lines.push('• *Notas:* ' + rec.notes);
+      }
+      lines.push('• *Total Estimado:* ' + rec.totalFormatted + ' COP');
+
+      return 'https://wa.me/573148957478?text=' + encodeURIComponent(lines.join('\n'));
+    }
+
+    function showTicketModal(rec) {
+      safeRun(function () {
+        document.getElementById('ticket-code').textContent = rec.code;
+        document.getElementById('ticket-client').textContent = rec.clientName;
+        document.getElementById('ticket-modality').textContent = rec.modality;
+        document.getElementById('ticket-service').textContent = rec.serviceName;
+        document.getElementById('ticket-datetime').textContent = rec.date + ' • ' + rec.time;
+        document.getElementById('ticket-price').textContent = rec.totalFormatted + ' COP';
+
+        var domRow = document.getElementById('ticket-domicilio-row');
+        if (rec.modality === 'A Domicilio' && rec.domicilio) {
+          domRow.classList.remove('hidden');
+          document.getElementById('ticket-domicilio-info').textContent = formatDomicilioText(rec.domicilio);
+        } else {
+          domRow.classList.add('hidden');
+        }
+
+        var drinkRow = document.getElementById('ticket-drink-row');
+        if (rec.drink) {
+          drinkRow.classList.remove('hidden');
+          document.getElementById('ticket-drink').textContent = rec.drink;
+        } else {
+          drinkRow.classList.add('hidden');
+        }
+
+        var waBtn = document.getElementById('whatsapp-share-btn');
+        if (waBtn) waBtn.href = buildWhatsAppMessage(rec);
+
+        document.getElementById('ticket-modal').classList.remove('hidden');
+        refreshIcons();
+      }, 'showTicketModal');
+    }
+
+    function closeTicketModal() {
+      var modal = document.getElementById('ticket-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function copyTicketCode() {
+      safeRun(function () {
+        var codeEl = document.getElementById('ticket-code');
+        var btn = document.getElementById('copy-code-btn');
+        if (!codeEl) return;
+        var temp = document.createElement('input');
+        temp.value = codeEl.textContent;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+        } catch (copyErr) {
+          console.warn('Copy fallback:', copyErr);
+        }
+        document.body.removeChild(temp);
+        if (btn) {
+          btn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Copiado</span>';
+          refreshIcons();
+          setTimeout(function () {
+            btn.innerHTML = '<i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copiar</span>';
+            refreshIcons();
+          }, 1600);
+        }
+      }, 'copyTicketCode');
+    }
+
+    function updateBookingsBadge() {
+      safeRun(function () {
+        var count = getBookings().length;
+        var ids = ['bookings-badge', 'bookings-badge-mobile'];
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById(ids[i]);
+          if (!el) continue;
+          if (count > 0) {
+            el.textContent = String(count);
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+      }, 'updateBookingsBadge');
+    }
+
+    function openMyBookingsModal() {
+      safeRun(function () {
+        var list = document.getElementById('my-bookings-list');
+        var bookings = getBookings();
+        if (!list) return;
+
+        if (!bookings.length) {
+          list.innerHTML = '<p class="text-sm text-[#666666] text-center py-8">No tienes citas guardadas todavía.</p>';
+        } else {
+          list.innerHTML = bookings.map(function (item, idx) {
+            var homeBlock = (item.modality === 'A Domicilio' && item.domicilio)
+              ? '<p class="text-xs text-[#0A0A0A] font-medium">Domicilio: ' + formatDomicilioText(item.domicilio) + '</p>'
+              : '';
+            return (
+              '<div class="p-4 rounded-2xl bg-[#F5F5F5] border border-[#E5E5E5] space-y-2.5">' +
+              '<div class="flex items-start justify-between gap-3">' +
+              '<div class="space-y-1">' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+              '<span class="px-2 py-0.5 rounded-md bg-[#0A0A0A] text-white text-[10px] font-bold">' + item.code + '</span>' +
+              '<span class="px-2 py-0.5 rounded-md bg-white border border-[#E5E5E5] text-[#0A0A0A] text-[10px] font-bold">' + item.modality + '</span>' +
+              '<span class="text-xs font-semibold text-[#666666]">' + item.date + ' • ' + item.time + '</span>' +
+              '</div>' +
+              '<p class="font-bold text-sm text-[#0A0A0A]">' + item.serviceName + ' — ' + item.totalFormatted + '</p>' +
+              '<p class="text-xs text-[#666666]">Barbero: ' + item.barberName + (item.drink ? ' • Bebida: ' + item.drink : '') + '</p>' +
+              homeBlock +
+              '</div>' +
+              '<button type="button" onclick="cancelBooking(' + idx + ')" class="px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-white text-[11px] font-semibold text-[#0A0A0A] hover:bg-neutral-200">Cancelar</button>' +
+              '</div>' +
+              '<a href="' + buildWhatsAppMessage(item) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A0A0A] underline">' +
+              '<i data-lucide="send" class="w-3.5 h-3.5"></i>' +
+              '<span>Enviar por WhatsApp</span>' +
+              '</a>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        document.getElementById('my-bookings-modal').classList.remove('hidden');
+        refreshIcons();
+      }, 'openMyBookingsModal');
+    }
+
+    function closeMyBookingsModal() {
+      var modal = document.getElementById('my-bookings-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function cancelBooking(index) {
+      safeRun(function () {
+        var list = getBookings();
+        list.splice(index, 1);
+        saveBookings(list);
+        updateBookingsBadge();
+        renderTimeSlots();
+        openMyBookingsModal();
+      }, 'cancelBooking');
+    }
+
+    // ==================== GALERÍA CON FALLBACK SEGURO Y VISOR MODAL ====================
+    function setGalleryFilter(filter) {
+      state.galleryFilter = filter;
+      renderGalleryFilters();
+      renderGalleryGrid();
+    }
+
+    function renderGalleryFilters() {
+      safeRun(function () {
+        var container = document.getElementById('gallery-filters');
+        if (!container) return;
+        var photosCount = 0;
+        var videosCount = 0;
+        for (var i = 0; i < GALLERY_ITEMS.length; i++) {
+          if (GALLERY_ITEMS[i].category === 'Fotos') photosCount++;
+          if (GALLERY_ITEMS[i].category === 'Videos') videosCount++;
+        }
+
+        var tabs = [
+          { key: 'Todos', label: 'Todos (' + GALLERY_ITEMS.length + ')' },
+          { key: 'Fotos', label: 'Fotos (' + photosCount + ')' },
+          { key: 'Videos', label: 'Videos 360° (' + videosCount + ')' }
+        ];
+
+        container.innerHTML = tabs.map(function (tab) {
+          var active = state.galleryFilter === tab.key;
+          return (
+            '<button type="button" onclick="setGalleryFilter(\'' + tab.key + '\')" ' +
+            'class="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ' +
+            (active
+              ? 'bg-white text-[#0A0A0A] shadow-md'
+              : 'bg-[#1A1A1A] text-neutral-300 border border-[#262626] hover:border-white hover:text-white') + '">' +
+            tab.label +
+            '</button>'
+          );
+        }).join('');
+      }, 'renderGalleryFilters');
+    }
+
+    function renderMediaFallback(container, item) {
+      if (!container || !item) return;
+      container.innerHTML =
+        '<div class="w-full h-full bg-[#171717] flex flex-col items-center justify-center p-6 text-center select-none">' +
+        '<span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold uppercase tracking-widest text-neutral-300 mb-3">' + item.badge + '</span>' +
+        '<p class="font-display font-bold text-base text-white">' + item.title + '</p>' +
+        '<p class="text-xs text-neutral-400 mt-1.5 max-w-[220px]">Vista previa de respaldo • @algilmo_barber</p>' +
+        '</div>';
+    }
+
+    function handleGalleryMediaError(el, id) {
+      safeRun(function () {
+        var item = null;
+        for (var i = 0; i < GALLERY_ITEMS.length; i++) {
+          if (GALLERY_ITEMS[i].id === id) {
+            item = GALLERY_ITEMS[i];
+            break;
+          }
+        }
+        if (!item || !el) return;
+        var holder = el.closest ? el.closest('.js-media-holder') : el.parentNode;
+        if (holder) renderMediaFallback(holder, item);
+      }, 'handleGalleryMediaError');
+    }
+
+    function toggleReelPlay(event, id) {
+      if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+      safeRun(function () {
+        var video = document.getElementById('reel-' + id);
+        var icon = document.getElementById('reel-icon-' + id);
+        if (!video) return;
+        if (video.paused) {
+          var p = video.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+          if (icon) icon.setAttribute('data-lucide', 'pause');
+        } else {
+          video.pause();
+          if (icon) icon.setAttribute('data-lucide', 'play');
+        }
+        refreshIcons();
+      }, 'toggleReelPlay');
+    }
+
+    function openLightboxModal(id) {
+      safeRun(function () {
+        var item = null;
+        for (var i = 0; i < GALLERY_ITEMS.length; i++) {
+          if (GALLERY_ITEMS[i].id === id) {
+            item = GALLERY_ITEMS[i];
+            break;
+          }
+        }
+        var modal = document.getElementById('lightbox-modal');
+        var box = document.getElementById('lightbox-media-box');
+        if (!item || !modal || !box) return;
+
+        document.getElementById('lightbox-badge').textContent = item.badge;
+        document.getElementById('lightbox-title').textContent = item.title;
+        document.getElementById('lightbox-desc').textContent = item.description;
+
+        if (item.mediaType === 'video') {
+          box.innerHTML = '<video src="' + item.mediaSrc + '" controls autoplay muted loop playsinline webkit-playsinline preload="metadata" class="w-full max-h-[65vh] object-contain bg-black"></video>';
+        } else {
+          box.innerHTML = '<img src="' + item.mediaSrc + '" alt="' + item.title + '" class="w-full max-h-[65vh] object-contain bg-black" />';
+        }
+
+        modal.classList.remove('hidden');
+        refreshIcons();
+      }, 'openLightboxModal');
+    }
+
+    function closeLightboxModal() {
+      safeRun(function () {
+        var modal = document.getElementById('lightbox-modal');
+        var box = document.getElementById('lightbox-media-box');
+        if (box) box.innerHTML = '';
+        if (modal) modal.classList.add('hidden');
+      }, 'closeLightboxModal');
+    }
+
+    function renderGalleryGrid() {
+      safeRun(function () {
+        var grid = document.getElementById('gallery-3d-grid');
+        if (!grid) return;
+        var items = state.galleryFilter === 'Todos'
+          ? GALLERY_ITEMS
+          : GALLERY_ITEMS.filter(function (i) { return i.category === state.galleryFilter; });
+
+        grid.innerHTML = items.map(function (item) {
+          var isVideo = item.mediaType === 'video';
+          var mediaInner = isVideo
+            ? (
+              '<video id="reel-' + item.id + '" src="' + item.mediaSrc + '" muted loop playsinline webkit-playsinline preload="metadata" ' +
+              'onerror="handleGalleryMediaError(this, \'' + item.id + '\')" ' +
+              'onmouseenter="var p=this.play();if(p&&p.catch){p.catch(function(){})}" ' +
+              'onmouseleave="this.pause()" ' +
+              'class="w-full h-full object-cover"></video>' +
+              '<button type="button" onclick="toggleReelPlay(event, \'' + item.id + '\')" ' +
+              'class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/75 border border-white/30 text-white hover:bg-white hover:text-[#0A0A0A] transition-colors flex items-center justify-center" ' +
+              'aria-label="Reproducir o pausar video">' +
+              '<i id="reel-icon-' + item.id + '" data-lucide="play" class="w-4 h-4"></i>' +
+              '</button>'
+            )
+            : (
+              '<img src="' + item.mediaSrc + '" alt="' + item.title + '" ' +
+              'onerror="handleGalleryMediaError(this, \'' + item.id + '\')" ' +
+              'class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />'
+            );
+
+          return (
+            '<div data-tilt="6" onclick="openLightboxModal(\'' + item.id + '\')" class="card-3d-inner is-resetting cursor-pointer group rounded-3xl overflow-hidden bg-[#141414] border border-[#262626] hover:border-white aspect-[4/5] shadow-xl relative">' +
+            '<div class="spec-sheen"></div>' +
+            '<div class="js-media-holder w-full h-full">' + mediaInner + '</div>' +
+            '<div class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-black/80 border border-white/20 text-white text-[10px] font-bold uppercase tracking-wider pointer-events-none">' + item.badge + '</div>' +
+            '<div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-transparent flex flex-col justify-end p-6 pointer-events-none">' +
+            '<h3 class="font-display font-bold text-lg text-white">' + item.title + '</h3>' +
+            '<p class="text-xs text-neutral-300 mt-1">' + item.description + '</p>' +
+            '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        refreshIcons();
+        bind3DTilt();
+      }, 'renderGalleryGrid');
+    }
+  </script>
+</body>
+</html>
