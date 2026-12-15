@@ -240,48 +240,46 @@
     </svg>
   </template>
 
-  <!-- ==================== NAVBAR ==================== -->
+  <!-- ==================== NAVBAR ESPACIADO Y ACCESO ADMIN ==================== -->
   <header class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E5E5]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
+      <div class="flex items-center justify-between gap-6 h-20">
 
-        <a href="#inicio" class="flex items-center gap-3.5 group focus:outline-none">
+        <a href="#inicio" class="flex items-center gap-3.5 shrink-0 group focus:outline-none">
           <div class="w-12 h-12 flex-shrink-0 rounded-full bg-white border border-[#E5E5E5] p-0.5 shadow-sm transition-transform duration-300 group-hover:scale-105 flex items-center justify-center overflow-hidden js-logo-slot"></div>
           <div class="flex flex-col">
-            <span class="font-display font-extrabold text-xl tracking-tight leading-none text-[#0A0A0A]">ALGILMO</span>
-            <span class="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#666666] mt-1">Barber Shop</span>
+            <span class="font-display font-extrabold text-xl tracking-tight leading-none text-[#0A0A0A] whitespace-nowrap">ALGILMO</span>
+            <span class="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#666666] mt-1 whitespace-nowrap">Barber Shop</span>
           </div>
         </a>
 
-        <nav class="hidden md:flex items-center gap-7">
-          <a href="#inicio" class="text-sm font-medium text-[#666666] hover:text-[#0A0A0A] transition-colors">Inicio</a>
-          <a href="#servicios" class="text-sm font-medium text-[#666666] hover:text-[#0A0A0A] transition-colors">Precios</a>
-          <a href="#galeria" class="text-sm font-medium text-[#666666] hover:text-[#0A0A0A] transition-colors">Galería &amp; Reels</a>
-          <a href="#agendar" class="text-sm font-medium text-[#666666] hover:text-[#0A0A0A] transition-colors">Agendar Cita</a>
-          <a href="#ubicacion" class="text-sm font-medium text-[#666666] hover:text-[#0A0A0A] transition-colors">Contacto</a>
+        <nav class="hidden lg:flex items-center gap-6 shrink-0">
+          <a href="#inicio" class="text-sm font-medium text-[#666666] hover:text-[#0A0A0A] transition-colors whitespace-nowrap">Inicio</a>
+          <a href="#servicios" class="text-sm font-medium text-[#666666] hover:text-[#0A0A0A] transition-colors whitespace-nowrap">Precios</a>
+          <a href="#galeria" class="text-sm font-medium text-[#666666] hover:text-[#0A0A0A] transition-colors whitespace-nowrap">Galería &amp; Reels</a>
+          <a href="#agendar" class="text-sm font-medium text-[#666666] hover:text-[#0A0A0A] transition-colors whitespace-nowrap">Agendar Cita</a>
+          <a href="#ubicacion" class="text-sm font-medium text-[#666666] hover:text-[#0A0A0A] transition-colors whitespace-nowrap">Contacto</a>
         </nav>
 
-        <div class="hidden md:flex items-center gap-3">
-          <a href="tel:+573148957478" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-[#E5E5E5] hover:border-[#0A0A0A] text-[#0A0A0A] transition-all">
-            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
-            <span>314 895 7478</span>
-          </a>
-          <a href="https://www.instagram.com/algilmo_barber?avpt=MWJmbHJ2bGVzem51Ng==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-[#E5E5E5] hover:border-[#0A0A0A] text-[#0A0A0A] transition-all">
-            <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
-            <span>@algilmo_barber</span>
-          </a>
-          <button type="button" onclick="openMyBookingsModal()" class="btn-3d-light inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold">
+        <div class="hidden md:flex items-center gap-3.5 shrink-0">
+          <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border border-[#E5E5E5] hover:border-[#0A0A0A] text-[#0A0A0A] bg-[#F5F5F5] transition-all whitespace-nowrap">
+            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+            <span>Admin</span>
+          </button>
+
+          <button type="button" onclick="openMyBookingsModal()" class="btn-3d-light inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">
             <i data-lucide="calendar-check" class="w-4 h-4"></i>
             <span>Mis Citas</span>
             <span id="bookings-badge" class="hidden bg-[#0A0A0A] text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
           </button>
-          <a href="#agendar" class="btn-3d-dark inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold">
+
+          <a href="#agendar" class="btn-3d-dark inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap">
             <span>Reservar Turno</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </a>
         </div>
 
-        <div class="flex items-center gap-2 md:hidden">
+        <div class="flex items-center gap-2.5 md:hidden shrink-0">
           <button type="button" onclick="openMyBookingsModal()" class="p-2.5 rounded-full border border-[#E5E5E5] text-[#0A0A0A] relative" aria-label="Mis Citas">
             <i data-lucide="calendar-check" class="w-5 h-5"></i>
             <span id="bookings-badge-mobile" class="hidden absolute -top-1 -right-1 bg-[#0A0A0A] text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">0</span>
@@ -299,6 +297,10 @@
       <a href="#galeria" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-[#0A0A0A] hover:bg-[#F5F5F5]">Galería &amp; Reels 360°</a>
       <a href="#agendar" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-[#0A0A0A] hover:bg-[#F5F5F5]">Agendar Cita</a>
       <a href="#ubicacion" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-[#0A0A0A] hover:bg-[#F5F5F5]">Contacto</a>
+      <button type="button" onclick="openAdminModal()" class="mobile-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#0A0A0A] bg-[#F5F5F5] flex items-center gap-2">
+        <i data-lucide="shield" class="w-4 h-4"></i>
+        <span>Acceso Administrador</span>
+      </button>
       <div class="pt-3 grid grid-cols-2 gap-3">
         <a href="https://wa.me/573148957478?text=Hola%20ALGILMO%20Barber%20Shop,%20quisiera%20agendar%20un%20turno" target="_blank" rel="noopener noreferrer" class="mobile-link btn-3d-light flex items-center justify-center gap-2 py-3 rounded-full text-xs font-semibold">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
@@ -865,10 +867,10 @@
         <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
         <span>WhatsApp</span>
       </a>
-      <a href="https://www.instagram.com/algilmo_barber?avpt=MWJmbHJ2bGVzem51Ng==" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] text-[#0A0A0A] text-[11px] font-bold flex items-center justify-center gap-1.5">
-        <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
-        <span>Instagram</span>
-      </a>
+      <button type="button" onclick="openAdminModal()" class="py-2.5 px-3 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] text-[#0A0A0A] text-[11px] font-bold flex items-center justify-center gap-1.5">
+        <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+        <span>Admin</span>
+      </button>
     </div>
   </nav>
 
@@ -920,6 +922,10 @@
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             <span>Copiar</span>
           </button>
+        </div>
+
+        <div id="ticket-status-banner" class="p-3 rounded-2xl bg-[#F5F5F5] border border-[#E5E5E5] text-xs font-bold text-[#0A0A0A]">
+          Estado: PENDIENTE DE CONFIRMACIÓN
         </div>
 
         <div class="space-y-2.5 text-sm border-t border-b border-[#E5E5E5] py-4">
@@ -998,7 +1004,7 @@
       <div class="p-6 border-b border-[#E5E5E5] flex items-center justify-between">
         <div>
           <h3 class="font-display font-bold text-xl text-[#0A0A0A]">Mis Citas Guardadas</h3>
-          <p class="text-xs text-[#666666]">Consulta, reenvía por WhatsApp o cancela tus citas</p>
+          <p class="text-xs text-[#666666]">Revisa si tu cita fue aceptada, reenvíala por WhatsApp o cancélala</p>
         </div>
         <button type="button" onclick="closeMyBookingsModal()" class="p-2 rounded-full bg-[#F5F5F5] text-[#0A0A0A] hover:bg-neutral-200" aria-label="Cerrar mis citas">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -1013,7 +1019,7 @@
     <div class="bg-white text-[#0A0A0A] rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-[#E5E5E5]">
       <div class="bg-[#0A0A0A] text-white p-6 flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Gestión de Turnos</span>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Acceso Exclusivo Administrador</span>
           <h3 class="font-display font-extrabold text-xl tracking-tight">Panel Administrador ALGILMO</h3>
         </div>
         <button type="button" onclick="closeAdminModal()" class="p-2 rounded-full bg-[#262626] text-white hover:bg-neutral-700" aria-label="Cerrar panel administrador">
@@ -1130,7 +1136,7 @@
         badge: 'Foto • Skin Fade',
         description: 'Degradado a piel con transición suave y volumen limpio.',
         mediaType: 'image',
-        mediaSrc: 'WhatsApp Image 2026-12-06 at 8.44.37 PM.jpeg'
+        mediaSrc: 'WhatsApp Image 2026-12-06 at 8.43.11 PM.jpeg'
       },
       {
         id: 'reel-1',
@@ -1354,6 +1360,21 @@
       }, 'handleAdminLogout');
     }
 
+    function syncLocalBookingStatusByCode(code, newStatus) {
+      safeRun(function () {
+        if (!code) return;
+        var list = getBookings();
+        var changed = false;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i] && list[i].code === code) {
+            list[i].status = newStatus;
+            changed = true;
+          }
+        }
+        if (changed) saveBookings(list);
+      }, 'syncLocalBookingStatusByCode');
+    }
+
     function subscribeToAdminBookings() {
       safeRun(function () {
         var listEl = document.getElementById('admin-bookings-list');
@@ -1374,6 +1395,9 @@
           snap.forEach(function (doc) {
             var d = doc.data() || {};
             var status = d.status || 'pendiente';
+            if (d.code) syncLocalBookingStatusByCode(d.code, status);
+
+            var safeCode = String(d.code || '').replace(/'/g, "\\'");
             var confirmMsg = encodeURIComponent(
               'Hola ' + (d.clientName || '') + ', tu cita ' + (d.code || '') +
               ' en ALGILMO Barber Shop (' + (d.date || '') + ' a las ' + (d.time || '') + ') está ' + status.toUpperCase() + '.'
@@ -1387,13 +1411,13 @@
               '<span>' + (d.clientName || '') + ' (' + (d.clientPhone || '') + ')</span>' +
               '<span>' + (d.totalFormatted || formatCOP(d.total || 0)) + '</span>' +
               '</div>' +
-              '<p class="font-semibold">' + (d.serviceName || '') + ' • ' + (d.modality || '') + ' • Estado: <span class="uppercase">' + status + '</span></p>' +
+              '<p class="font-semibold">' + (d.serviceName || '') + ' • ' + (d.modality || '') + ' • Estado: <span class="uppercase px-2 py-0.5 rounded bg-white border border-[#E5E5E5]">' + status + '</span></p>' +
               '<p class="text-[#666666]">Código: ' + (d.code || '') + ' • Fecha: ' + (d.date || '') + ' • Hora: ' + (d.time || '') + '</p>' +
               (d.domicilioText ? '<p class="text-[#666666]">Domicilio: ' + d.domicilioText + '</p>' : '') +
               (d.drink ? '<p class="text-[#666666]">Bebida: ' + d.drink + '</p>' : '') +
               '<div class="flex flex-wrap gap-2 pt-1">' +
-              '<button type="button" onclick="updateBookingStatus(\'' + doc.id + '\', \'aceptada\')" class="px-3 py-1.5 rounded-xl bg-[#0A0A0A] text-white font-bold">Aceptar cita</button>' +
-              '<button type="button" onclick="updateBookingStatus(\'' + doc.id + '\', \'cancelada\')" class="px-3 py-1.5 rounded-xl bg-white border border-[#E5E5E5] text-[#0A0A0A] font-bold">Cancelar</button>' +
+              '<button type="button" onclick="updateBookingStatus(\'' + doc.id + '\', \'aceptada\', \'' + safeCode + '\')" class="px-3 py-1.5 rounded-xl bg-[#0A0A0A] text-white font-bold">Aceptar cita</button>' +
+              '<button type="button" onclick="updateBookingStatus(\'' + doc.id + '\', \'cancelada\', \'' + safeCode + '\')" class="px-3 py-1.5 rounded-xl bg-white border border-[#E5E5E5] text-[#0A0A0A] font-bold">Cancelar</button>' +
               (cleanPhone ? '<a href="https://wa.me/' + cleanPhone + '?text=' + confirmMsg + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white border border-[#E5E5E5] text-[#0A0A0A] font-bold underline">Avisar por WhatsApp</a>' : '') +
               '</div>' +
               '</div>';
@@ -1406,8 +1430,9 @@
       }, 'subscribeToAdminBookings');
     }
 
-    function updateBookingStatus(docId, newStatus) {
+    function updateBookingStatus(docId, newStatus, bookingCode) {
       safeRun(function () {
+        if (bookingCode) syncLocalBookingStatusByCode(bookingCode, newStatus);
         if (!db || !docId) return;
         db.collection('citas').doc(docId).update({
           status: newStatus
@@ -1975,6 +2000,14 @@
         document.getElementById('ticket-datetime').textContent = rec.date + ' • ' + rec.time;
         document.getElementById('ticket-price').textContent = rec.totalFormatted + ' COP';
 
+        var statusBanner = document.getElementById('ticket-status-banner');
+        if (statusBanner) {
+          var st = rec.status || 'pendiente';
+          statusBanner.textContent = st === 'aceptada'
+            ? 'Estado: CITA ACEPTADA POR ALGILMO'
+            : (st === 'cancelada' ? 'Estado: CITA CANCELADA' : 'Estado: PENDIENTE DE CONFIRMACIÓN');
+        }
+
         var domRow = document.getElementById('ticket-domicilio-row');
         if (rec.modality === 'A Domicilio' && rec.domicilio) {
           domRow.classList.remove('hidden');
@@ -2057,24 +2090,37 @@
           list.innerHTML = '<p class="text-sm text-[#666666] text-center py-8">No tienes citas guardadas todavía.</p>';
         } else {
           list.innerHTML = bookings.map(function (item, idx) {
+            var st = item.status || 'pendiente';
+            var statusBadge = st === 'aceptada'
+              ? '<span class="px-2.5 py-0.5 rounded-md bg-[#0A0A0A] text-white text-[10px] font-bold uppercase">CITA ACEPTADA</span>'
+              : (st === 'cancelada'
+                ? '<span class="px-2.5 py-0.5 rounded-md bg-white border border-[#0A0A0A] text-[#0A0A0A] text-[10px] font-bold uppercase">CANCELADA</span>'
+                : '<span class="px-2.5 py-0.5 rounded-md bg-white border border-[#E5E5E5] text-[#666666] text-[10px] font-bold uppercase">PENDIENTE</span>');
+
+            var acceptedNotice = st === 'aceptada'
+              ? '<p class="text-xs font-bold text-[#0A0A0A] bg-white border border-[#0A0A0A] rounded-xl px-3 py-2">Tu cita fue aceptada por ALGILMO Barber Shop (' + item.date + ' • ' + item.time + ').</p>'
+              : '';
+
             var homeBlock = (item.modality === 'A Domicilio' && item.domicilio)
               ? '<p class="text-xs text-[#0A0A0A] font-medium">Domicilio: ' + formatDomicilioText(item.domicilio) + '</p>'
               : '';
+
             return (
               '<div class="p-4 rounded-2xl bg-[#F5F5F5] border border-[#E5E5E5] space-y-2.5">' +
               '<div class="flex items-start justify-between gap-3">' +
               '<div class="space-y-1">' +
               '<div class="flex flex-wrap items-center gap-2">' +
               '<span class="px-2 py-0.5 rounded-md bg-[#0A0A0A] text-white text-[10px] font-bold">' + item.code + '</span>' +
-              '<span class="px-2 py-0.5 rounded-md bg-white border border-[#E5E5E5] text-[#0A0A0A] text-[10px] font-bold">' + item.modality + '</span>' +
+              statusBadge +
               '<span class="text-xs font-semibold text-[#666666]">' + item.date + ' • ' + item.time + '</span>' +
               '</div>' +
               '<p class="font-bold text-sm text-[#0A0A0A]">' + item.serviceName + ' — ' + item.totalFormatted + '</p>' +
-              '<p class="text-xs text-[#666666]">Barbero: ' + item.barberName + (item.drink ? ' • Bebida: ' + item.drink : '') + '</p>' +
+              '<p class="text-xs text-[#666666]">' + item.modality + ' • Barbero: ' + item.barberName + (item.drink ? ' • Bebida: ' + item.drink : '') + '</p>' +
               homeBlock +
               '</div>' +
               '<button type="button" onclick="cancelBooking(' + idx + ')" class="px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-white text-[11px] font-semibold text-[#0A0A0A] hover:bg-neutral-200">Cancelar</button>' +
               '</div>' +
+              acceptedNotice +
               '<a href="' + buildWhatsAppMessage(item) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A0A0A] underline">' +
               '<i data-lucide="send" class="w-3.5 h-3.5"></i>' +
               '<span>Enviar por WhatsApp</span>' +
