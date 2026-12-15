@@ -22,7 +22,7 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Firebase SDK (compat para integración directa en script clásico) -->
+  <!-- Firebase SDK (Compat) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -81,7 +81,6 @@
       padding-bottom: calc(0.625rem + env(safe-area-inset-bottom, 0px));
     }
 
-    /* Botones Físicos 3D Táctiles Consistentes en Android, iOS y Escritorio */
     .btn-3d-dark {
       position: relative;
       background-color: #0A0A0A;
@@ -164,7 +163,6 @@
       box-shadow: 0 1px 0 #0A0A0A, 0 4px 8px rgba(10, 10, 10, 0.12);
     }
 
-    /* Escenario e Inclinación 3D Segura Sin Sacudir el Scroll Móvil */
     .card-3d-stage {
       perspective: 1100px;
     }
@@ -227,16 +225,13 @@
 </head>
 <body class="bg-white text-[#0A0A0A] font-sans antialiased selection:bg-[#0A0A0A] selection:text-white">
 
-  <!-- Emblema Circular Orgánico ALGILMO en SVG ("ALG" arriba, "ILMO" abajo) -->
   <template id="algilmo-logo-template">
     <svg viewBox="0 0 300 300" class="w-full h-full block" role="img" aria-label="Logo Oficial ALGILMO Barber Shop">
       <circle cx="150" cy="150" r="146" fill="#FFFFFF" />
       <g fill="#0A0A0A">
-        <!-- Fila superior: A L G -->
         <path d="M50,143 C42,143 38,136 41,123 C48,89 70,45 93,36 C106,31 114,39 110,54 C104,77 103,101 110,123 C114,135 106,143 94,143 C86,143 82,136 80,127 L65,127 C63,136 58,143 50,143 Z M69,104 L78,104 C78,93 79,80 82,70 C76,80 71,93 69,104 Z" />
         <path d="M124,143 C114,143 111,135 113,120 C117,93 117,60 112,35 C110,23 118,15 130,15 C143,15 150,23 146,38 C140,63 137,89 137,110 C146,110 155,104 163,104 C172,104 178,112 175,123 C172,137 157,143 124,143 Z" />
         <path d="M228,145 C188,145 164,116 164,76 C164,39 186,19 215,23 C239,27 261,45 266,61 C269,73 259,83 247,82 C236,81 230,72 225,63 C219,54 211,51 204,54 C194,59 191,76 197,94 C203,111 216,118 228,115 C235,113 238,107 236,103 C233,99 225,101 218,98 C209,95 206,86 210,78 C215,71 226,73 239,75 C252,77 266,75 271,88 C277,102 275,124 269,136 C264,146 252,146 247,139 C241,143 235,145 228,145 Z" />
-        <!-- Fila inferior: I L M O -->
         <path d="M77,242 C60,226 44,195 43,166 C42,153 52,146 64,148 C75,150 80,159 79,173 C78,192 83,212 92,226 C98,236 88,251 77,242 Z" />
         <path d="M123,280 C96,278 85,261 88,234 C92,207 92,179 88,159 C86,148 95,143 106,145 C117,147 122,156 119,170 C116,191 114,220 116,239 C118,252 129,254 142,250 C152,246 162,249 164,259 C166,269 152,282 123,280 Z" />
         <path d="M138,242 C129,242 126,234 127,221 C129,200 128,175 126,159 C124,148 132,143 142,145 C151,147 155,156 160,166 C164,176 170,176 174,166 C179,155 184,146 194,145 C204,144 211,152 210,165 C209,185 210,209 213,225 C215,236 209,243 199,243 C190,243 185,235 184,223 C183,212 183,200 183,191 C179,200 173,206 166,206 C159,206 155,200 151,191 C151,201 151,213 150,224 C149,235 145,242 138,242 Z" />
@@ -275,10 +270,6 @@
             <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
             <span>@algilmo_barber</span>
           </a>
-          <button type="button" onclick="openAdminModal()" class="btn-3d-light inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold">
-            <i data-lucide="lock" class="w-4 h-4"></i>
-            <span id="admin-nav-label">Panel Admin</span>
-          </button>
           <button type="button" onclick="openMyBookingsModal()" class="btn-3d-light inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold">
             <i data-lucide="calendar-check" class="w-4 h-4"></i>
             <span>Mis Citas</span>
@@ -291,9 +282,6 @@
         </div>
 
         <div class="flex items-center gap-2 md:hidden">
-          <button type="button" onclick="openAdminModal()" class="p-2.5 rounded-full border border-[#E5E5E5] text-[#0A0A0A]" aria-label="Panel Admin">
-            <i data-lucide="lock" class="w-5 h-5"></i>
-          </button>
           <button type="button" onclick="openMyBookingsModal()" class="p-2.5 rounded-full border border-[#E5E5E5] text-[#0A0A0A] relative" aria-label="Mis Citas">
             <i data-lucide="calendar-check" class="w-5 h-5"></i>
             <span id="bookings-badge-mobile" class="hidden absolute -top-1 -right-1 bg-[#0A0A0A] text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">0</span>
@@ -371,7 +359,6 @@
           </div>
         </div>
 
-        <!-- Tarjeta 3D Interactiva del Logo Principal -->
         <div class="lg:col-span-5 flex flex-col items-center justify-center card-3d-stage">
           <div data-tilt="9" class="card-3d-inner is-resetting w-full max-w-md bg-[#F5F5F5] border border-[#E5E5E5] rounded-3xl p-7 sm:p-9 flex flex-col items-center justify-between aspect-square shadow-xl">
             <div class="spec-sheen"></div>
@@ -417,7 +404,6 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
-        <!-- 1. Corte Sencillo — $20.000 COP -->
         <div data-tilt="6" class="card-3d-inner is-resetting group relative bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] rounded-3xl p-8 flex flex-col justify-between shadow-sm hover:shadow-xl">
           <div class="spec-sheen"></div>
           <div>
@@ -455,7 +441,6 @@
           </button>
         </div>
 
-        <!-- 2. Corte + Mascarilla — $22.000 COP -->
         <div data-tilt="6" class="card-3d-inner is-resetting group relative bg-white border border-[#E5E5E5] hover:border-[#0A0A0A] rounded-3xl p-8 flex flex-col justify-between shadow-sm hover:shadow-xl">
           <div class="spec-sheen"></div>
           <div>
@@ -493,7 +478,6 @@
           </button>
         </div>
 
-        <!-- 3. Corte Premium ALGILMO — $25.000 COP -->
         <div data-tilt="7" class="card-3d-inner is-resetting relative bg-[#0A0A0A] text-white border-2 border-[#0A0A0A] rounded-3xl p-8 flex flex-col justify-between shadow-2xl">
           <div class="spec-sheen"></div>
           <div>
@@ -539,7 +523,7 @@
     </div>
   </section>
 
-  <!-- ==================== GALERÍA MULTIMEDIA (FOTOS Y REELS 360°) ==================== -->
+  <!-- ==================== GALERÍA MULTIMEDIA ==================== -->
   <section id="galeria" class="py-20 md:py-28 bg-[#0A0A0A] text-white card-3d-stage">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -570,7 +554,7 @@
     </div>
   </section>
 
-  <!-- ==================== SISTEMA DE AGENDAMIENTO (BARBERÍA Y A DOMICILIO) ==================== -->
+  <!-- ==================== SISTEMA DE AGENDAMIENTO ==================== -->
   <section id="agendar" class="py-20 md:py-28 bg-[#F5F5F5] border-t border-[#E5E5E5] card-3d-stage">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -586,10 +570,8 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-        <!-- Formulario (8 cols) -->
         <form id="booking-form" novalidate class="lg:col-span-8 bg-white border border-[#E5E5E5] rounded-3xl p-6 sm:p-10 space-y-8 shadow-sm">
 
-          <!-- Paso 1: Modalidad de Atención -->
           <div>
             <label class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] mb-4">
               <span class="w-6 h-6 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center text-[11px]">1</span>
@@ -616,7 +598,6 @@
               </button>
             </div>
 
-            <!-- Campos Guiados para Servicio a Domicilio -->
             <div id="domicilio-fields" class="hidden mt-5 p-5 rounded-2xl bg-[#F5F5F5] border border-[#0A0A0A] space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#E5E5E5]">
                 <span class="text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">Detalles para Servicio a Domicilio (+$10.000 COP)</span>
@@ -671,7 +652,6 @@
             </div>
           </div>
 
-          <!-- Paso 2: Plan -->
           <div class="pt-6 border-t border-[#E5E5E5]">
             <label class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] mb-4">
               <span class="w-6 h-6 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center text-[11px]">2</span>
@@ -693,7 +673,6 @@
             </div>
           </div>
 
-          <!-- Paso 3: Barbero Único y Fecha -->
           <div class="pt-6 border-t border-[#E5E5E5]">
             <label class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] mb-4">
               <span class="w-6 h-6 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center text-[11px]">3</span>
@@ -717,7 +696,6 @@
             </div>
           </div>
 
-          <!-- Paso 4: Hora -->
           <div class="pt-6 border-t border-[#E5E5E5]">
             <label class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] mb-2">
               <span class="w-6 h-6 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center text-[11px]">4</span>
@@ -727,7 +705,6 @@
             <div id="time-slots-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5"></div>
           </div>
 
-          <!-- Paso 5: Datos del Cliente -->
           <div class="pt-6 border-t border-[#E5E5E5]">
             <label class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] mb-4">
               <span class="w-6 h-6 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center text-[11px]">5</span>
@@ -764,7 +741,6 @@
 
         </form>
 
-        <!-- Resumen Dinámico ALGILMO PASS (4 cols) -->
         <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-4 card-3d-stage">
           <div data-tilt="7" class="card-3d-inner is-resetting bg-[#0A0A0A] text-white rounded-3xl p-7 shadow-xl">
             <div class="spec-sheen"></div>
@@ -878,7 +854,7 @@
     </div>
   </section>
 
-  <!-- ==================== BARRA RÁPIDA MÓVIL (ANDROID & APPLE SAFE AREA) ==================== -->
+  <!-- ==================== BARRA RÁPIDA MÓVIL ==================== -->
   <nav aria-label="Accesos rápidos móviles" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E5E5E5] px-3 pt-2.5 safe-bottom-bar">
     <div class="max-w-md mx-auto grid grid-cols-3 gap-2">
       <a href="#agendar" class="btn-3d-dark py-2.5 px-3 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5">
@@ -912,6 +888,8 @@
         <a href="https://www.instagram.com/algilmo_barber?avpt=MWJmbHJ2bGVzem51Ng==" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Instagram</a>
         <span>•</span>
         <a href="https://wa.me/573148957478?text=Hola%20ALGILMO%20Barber%20Shop" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp 314 895 7478</a>
+        <span>•</span>
+        <button type="button" onclick="openAdminModal()" class="hover:text-white underline transition-colors">Admin</button>
       </div>
     </div>
   </footer>
@@ -1030,61 +1008,73 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL ADMINISTRADOR (FIREBASE AUTH + CITAS) ==================== -->
+  <!-- ==================== MODAL ADMINISTRADOR (LOGIN / REGISTRO / ACEPTAR CITAS) ==================== -->
   <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white text-[#0A0A0A] rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-[#E5E5E5]">
-      <div class="bg-[#0A0A0A] text-white p-5 flex items-center justify-between">
+    <div class="bg-white text-[#0A0A0A] rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-[#E5E5E5]">
+      <div class="bg-[#0A0A0A] text-white p-6 flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Acceso Privado</span>
-          <h3 class="font-display font-bold text-lg text-white">Citas Agendadas (Administrador)</h3>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Gestión de Turnos</span>
+          <h3 class="font-display font-extrabold text-xl tracking-tight">Panel Administrador ALGILMO</h3>
         </div>
-        <button type="button" onclick="closeAdminModal()" class="p-2 rounded-full bg-[#262626] text-white hover:bg-neutral-700" aria-label="Cerrar panel de administrador">
+        <button type="button" onclick="closeAdminModal()" class="p-2 rounded-full bg-[#262626] text-white hover:bg-neutral-700" aria-label="Cerrar panel administrador">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <form id="admin-login-form" class="p-6 space-y-4">
-        <p class="text-xs text-[#666666]">Inicia sesión con tu cuenta de administrador en Firebase para ver las citas registradas desde cualquier dispositivo.</p>
-        <div>
-          <label for="admin-email" class="block text-xs font-semibold text-[#0A0A0A] mb-1.5">Correo del Administrador</label>
-          <input type="email" id="admin-email" required placeholder="admin@algilmo.com" class="w-full px-4 py-3 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:bg-white" />
-        </div>
-        <div>
-          <label for="admin-password" class="block text-xs font-semibold text-[#0A0A0A] mb-1.5">Contraseña</label>
-          <input type="password" id="admin-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:bg-white" />
-        </div>
-        <p id="admin-login-error" class="hidden text-xs font-semibold text-[#0A0A0A] bg-[#F5F5F5] border border-[#0A0A0A] rounded-xl px-3 py-2"></p>
-        <button type="submit" class="btn-3d-dark w-full py-3.5 px-4 rounded-2xl text-xs font-bold uppercase tracking-wider">
-          Iniciar Sesión
-        </button>
-      </form>
+      <div class="p-6 max-h-[75vh] overflow-y-auto space-y-5">
+        <form id="admin-login-form" class="space-y-4">
+          <div>
+            <label for="admin-email" class="block text-xs font-semibold text-[#0A0A0A] mb-1.5">Correo del Administrador</label>
+            <input type="email" id="admin-email" value="mg5539891@gmail.com" required class="w-full px-4 py-3 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:bg-white" />
+          </div>
 
-      <div id="admin-dashboard" class="hidden p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E5E5E5]">
-          <span id="admin-user-label" class="text-xs font-semibold text-[#666666]"></span>
-          <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] hover:bg-neutral-200 text-xs font-bold text-[#0A0A0A]">
-            Cerrar sesión
-          </button>
+          <div>
+            <label for="admin-password" class="block text-xs font-semibold text-[#0A0A0A] mb-1.5">Contraseña</label>
+            <input type="password" id="admin-password" required class="w-full px-4 py-3 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:bg-white" />
+          </div>
+
+          <p id="admin-login-error" class="hidden p-3 rounded-xl bg-[#0A0A0A] text-white text-xs font-medium"></p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <button type="submit" id="admin-signin-btn" class="btn-3d-dark py-3.5 px-4 rounded-2xl text-xs font-bold uppercase tracking-wider">
+              Iniciar Sesión
+            </button>
+            <button type="button" id="admin-register-btn" onclick="handleAdminRegister()" class="btn-3d-light py-3.5 px-4 rounded-2xl text-xs font-bold uppercase tracking-wider">
+              Registrar Cuenta
+            </button>
+          </div>
+        </form>
+
+        <div id="admin-dashboard" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E5E5E5]">
+            <div>
+              <p class="text-xs font-bold text-[#0A0A0A]">Sesión activa</p>
+              <p id="admin-session-email" class="text-xs text-[#666666]">—</p>
+            </div>
+            <button type="button" onclick="handleAdminLogout()" class="px-3.5 py-2 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5] text-xs font-bold text-[#0A0A0A] hover:bg-neutral-200">
+              Cerrar Sesión
+            </button>
+          </div>
+
+          <div id="admin-bookings-list" class="space-y-3"></div>
         </div>
-        <div id="admin-bookings-container" class="max-h-80 overflow-y-auto space-y-3"></div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== SCRIPT PRINCIPAL DEFENSIVO ==================== -->
+  <!-- ==================== SCRIPT PRINCIPAL DEFENSIVO + FIREBASE ==================== -->
   <script>
-    // PEGA AQUÍ LA CONFIGURACIÓN DE TU PROYECTO EN FIREBASE CONSOLE
     var firebaseConfig = {
-      apiKey: 'REEMPLAZA_CON_TU_API_KEY',
-      authDomain: 'REEMPLAZA_CON_TU_PROYECTO.firebaseapp.com',
-      projectId: 'REEMPLAZA_CON_TU_PROYECTO',
-      storageBucket: 'REEMPLAZA_CON_TU_PROYECTO.appspot.com',
-      messagingSenderId: 'REEMPLAZA_CON_TU_SENDER_ID',
-      appId: 'REEMPLAZA_CON_TU_APP_ID'
+      apiKey: "REEMPLAZA_CON_TU_API_KEY",
+      authDomain: "REEMPLAZA_CON_TU_AUTH_DOMAIN",
+      projectId: "REEMPLAZA_CON_TU_PROJECT_ID",
+      storageBucket: "REEMPLAZA_CON_TU_STORAGE_BUCKET",
+      messagingSenderId: "REEMPLAZA_CON_TU_MESSAGING_SENDER_ID",
+      appId: "REEMPLAZA_CON_TU_APP_ID"
     };
 
-    var db = null;
     var auth = null;
+    var db = null;
     var unsubscribeAdminBookings = null;
 
     var DOMICILIO_FEE = 10000;
@@ -1122,7 +1112,7 @@
         badge: 'Foto • Low Taper',
         description: 'Degradado bajo pulido con marcación geométrica definida por Miguel Gómez.',
         mediaType: 'image',
-        mediaSrc: 'WhatsApp Image 2026-12-06 at 2.36.10 PM.jpeg'
+        mediaSrc: 'WhatsApp Image 2026-12-06 at 8.44.37 PM.jpeg'
       },
       {
         id: 'cut-2',
@@ -1131,7 +1121,7 @@
         badge: 'Foto • Mid Fade',
         description: 'Desvanecido medio con raya marcada y acabado natural en la parte superior.',
         mediaType: 'image',
-        mediaSrc: 'WhatsApp Image 2026-12-06 at 2.36.07 PM.jpeg'
+        mediaSrc: 'WhatsApp Image 2026-12-06 at 8.42.44 PM.jpeg'
       },
       {
         id: 'cut-3',
@@ -1140,7 +1130,7 @@
         badge: 'Foto • Skin Fade',
         description: 'Degradado a piel con transición suave y volumen limpio.',
         mediaType: 'image',
-        mediaSrc: 'WhatsApp Image 2026-12-06 at 2.29.54 PM.jpeg'
+        mediaSrc: 'WhatsApp Image 2026-12-06 at 8.44.37 PM.jpeg'
       },
       {
         id: 'reel-1',
@@ -1149,7 +1139,7 @@
         badge: 'REEL 360°',
         description: 'Recorrido 360° mostrando taper lateral, textura y caída posterior.',
         mediaType: 'video',
-        mediaSrc: 'WhatsApp Video 2026-12-06 at 2.35.29 PM.mp4'
+        mediaSrc: 'WhatsApp Video 2026-12-06 at 8.42.44 PM.mp4'
       },
       {
         id: 'reel-2',
@@ -1158,7 +1148,7 @@
         badge: 'REEL 360°',
         description: 'Terminación trasera en V con degradado limpio y perfilado de contorno.',
         mediaType: 'video',
-        mediaSrc: 'WhatsApp Video 2026-12-06 at 2.31.08 PM.mp4'
+        mediaSrc: 'WhatsApp Video 2026-12-06 at 8.44.01 PM.mp4'
       }
     ];
 
@@ -1193,143 +1183,6 @@
     function formatCOP(num) {
       var val = Number(num) || 0;
       return '$' + val.toLocaleString('es-CO');
-    }
-
-    function initFirebaseIfConfigured() {
-      return safeRun(function () {
-        if (!firebaseConfig || !firebaseConfig.apiKey || firebaseConfig.apiKey.indexOf('REEMPLAZA_') === 0) {
-          return false;
-        }
-        if (!window.firebase || typeof window.firebase.initializeApp !== 'function') {
-          return false;
-        }
-        if (!firebase.apps.length) {
-          firebase.initializeApp(firebaseConfig);
-        }
-        auth = firebase.auth();
-        db = firebase.firestore();
-
-        auth.onAuthStateChanged(function (user) {
-          var loginForm = document.getElementById('admin-login-form');
-          var dashboard = document.getElementById('admin-dashboard');
-          var navLabel = document.getElementById('admin-nav-label');
-          var userLabel = document.getElementById('admin-user-label');
-
-          if (user) {
-            if (navLabel) navLabel.textContent = 'Admin (Activo)';
-            if (userLabel) userLabel.textContent = 'Sesión: ' + (user.email || '');
-            if (loginForm) loginForm.classList.add('hidden');
-            if (dashboard) dashboard.classList.remove('hidden');
-            subscribeToAdminBookings();
-          } else {
-            if (navLabel) navLabel.textContent = 'Panel Admin';
-            if (loginForm) loginForm.classList.remove('hidden');
-            if (dashboard) dashboard.classList.add('hidden');
-            if (unsubscribeAdminBookings) {
-              unsubscribeAdminBookings();
-              unsubscribeAdminBookings = null;
-            }
-          }
-        });
-
-        return true;
-      }, 'initFirebaseIfConfigured') || false;
-    }
-
-    function subscribeToAdminBookings() {
-      safeRun(function () {
-        var box = document.getElementById('admin-bookings-container');
-        if (!db || !box) return;
-        box.innerHTML = '<p class="text-xs text-[#666666]">Cargando citas...</p>';
-
-        if (unsubscribeAdminBookings) {
-          unsubscribeAdminBookings();
-          unsubscribeAdminBookings = null;
-        }
-
-        unsubscribeAdminBookings = db.collection('citas')
-          .orderBy('createdAt', 'desc')
-          .onSnapshot(function (snap) {
-            if (snap.empty) {
-              box.innerHTML = '<p class="text-xs text-[#666666] text-center py-6">Aún no hay citas registradas en la nube.</p>';
-              return;
-            }
-            var html = '';
-            snap.forEach(function (doc) {
-              var d = doc.data() || {};
-              html +=
-                '<div class="p-4 rounded-2xl bg-[#F5F5F5] border border-[#E5E5E5] space-y-1 text-xs">' +
-                '<div class="flex justify-between font-bold gap-2">' +
-                '<span>' + (d.clientName || '') + ' (' + (d.clientPhone || '') + ')</span>' +
-                '<span>' + (d.totalFormatted || formatCOP(d.total || 0)) + '</span>' +
-                '</div>' +
-                '<p class="font-semibold">' + (d.serviceName || '') + ' • ' + (d.modality || '') + '</p>' +
-                '<p class="text-[#666666]">Fecha: ' + (d.date || '') + ' • Hora: ' + (d.time || '') + '</p>' +
-                (d.address ? '<p class="text-[#666666]">Dirección: ' + d.address + '</p>' : '') +
-                (d.drink ? '<p class="text-[#666666]">Bebida: ' + d.drink + '</p>' : '') +
-                '</div>';
-            });
-            box.innerHTML = html;
-          }, function (err) {
-            box.innerHTML = '<p class="text-xs font-semibold text-[#0A0A0A]">No se pudieron cargar las citas: ' + (err && err.message ? err.message : 'error') + '</p>';
-          });
-      }, 'subscribeToAdminBookings');
-    }
-
-    function bindAdminModal() {
-      safeRun(function () {
-        var form = document.getElementById('admin-login-form');
-        if (!form || form.dataset.bound === '1') return;
-        form.dataset.bound = '1';
-
-        form.addEventListener('submit', function (e) {
-          if (e && typeof e.preventDefault === 'function') e.preventDefault();
-          var errEl = document.getElementById('admin-login-error');
-          if (errEl) errEl.classList.add('hidden');
-
-          if (!auth && !initFirebaseIfConfigured()) {
-            if (errEl) {
-              errEl.textContent = 'Primero pega tu firebaseConfig en el código.';
-              errEl.classList.remove('hidden');
-            }
-            return;
-          }
-
-          var emailEl = document.getElementById('admin-email');
-          var passEl = document.getElementById('admin-password');
-          var email = emailEl ? emailEl.value.trim() : '';
-          var pass = passEl ? passEl.value : '';
-
-          auth.signInWithEmailAndPassword(email, pass).catch(function () {
-            if (errEl) {
-              errEl.textContent = 'Correo o contraseña incorrectos.';
-              errEl.classList.remove('hidden');
-            }
-          });
-        });
-      }, 'bindAdminModal');
-    }
-
-    function openAdminModal() {
-      safeRun(function () {
-        var modal = document.getElementById('admin-modal');
-        var errEl = document.getElementById('admin-login-error');
-        if (errEl) errEl.classList.add('hidden');
-        if (!auth) initFirebaseIfConfigured();
-        if (modal) modal.classList.remove('hidden');
-        refreshIcons();
-      }, 'openAdminModal');
-    }
-
-    function closeAdminModal() {
-      var modal = document.getElementById('admin-modal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function logoutAdmin() {
-      if (auth && typeof auth.signOut === 'function') {
-        auth.signOut();
-      }
     }
 
     function hydrateLogos() {
@@ -1378,6 +1231,195 @@
       initApp();
     }
 
+    // ==================== FIREBASE AUTH & FIRESTORE ====================
+    function initFirebaseIfConfigured() {
+      return safeRun(function () {
+        if (!firebaseConfig || !firebaseConfig.apiKey || firebaseConfig.apiKey.indexOf('REEMPLAZA_') === 0) {
+          return false;
+        }
+        if (!window.firebase || typeof window.firebase.initializeApp !== 'function') {
+          return false;
+        }
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        auth = firebase.auth();
+        db = firebase.firestore();
+
+        auth.onAuthStateChanged(function (user) {
+          var loginForm = document.getElementById('admin-login-form');
+          var dashboard = document.getElementById('admin-dashboard');
+          var sessionEmail = document.getElementById('admin-session-email');
+
+          if (user) {
+            if (loginForm) loginForm.classList.add('hidden');
+            if (dashboard) dashboard.classList.remove('hidden');
+            if (sessionEmail) sessionEmail.textContent = user.email || '';
+            subscribeToAdminBookings();
+          } else {
+            if (typeof unsubscribeAdminBookings === 'function') {
+              unsubscribeAdminBookings();
+              unsubscribeAdminBookings = null;
+            }
+            if (loginForm) loginForm.classList.remove('hidden');
+            if (dashboard) dashboard.classList.add('hidden');
+          }
+        });
+
+        return true;
+      }, 'initFirebaseIfConfigured') || false;
+    }
+
+    function openAdminModal() {
+      safeRun(function () {
+        var modal = document.getElementById('admin-modal');
+        if (modal) modal.classList.remove('hidden');
+        initFirebaseIfConfigured();
+        refreshIcons();
+      }, 'openAdminModal');
+    }
+
+    function closeAdminModal() {
+      safeRun(function () {
+        var modal = document.getElementById('admin-modal');
+        if (modal) modal.classList.add('hidden');
+      }, 'closeAdminModal');
+    }
+
+    function showAdminError(msg) {
+      var errEl = document.getElementById('admin-login-error');
+      if (!errEl) return;
+      errEl.textContent = msg;
+      errEl.classList.remove('hidden');
+    }
+
+    function hideAdminError() {
+      var errEl = document.getElementById('admin-login-error');
+      if (errEl) errEl.classList.add('hidden');
+    }
+
+    function bindAdminModal() {
+      safeRun(function () {
+        var form = document.getElementById('admin-login-form');
+        if (!form || form.dataset.bound === '1') return;
+        form.dataset.bound = '1';
+
+        form.addEventListener('submit', function (e) {
+          if (e && typeof e.preventDefault === 'function') e.preventDefault();
+          hideAdminError();
+
+          if (!auth && !initFirebaseIfConfigured()) {
+            showAdminError('Primero pega tu firebaseConfig en el código.');
+            return;
+          }
+
+          var email = document.getElementById('admin-email').value.trim();
+          var pass = document.getElementById('admin-password').value;
+
+          auth.signInWithEmailAndPassword(email, pass).catch(function (err) {
+            showAdminError((err && err.message) ? err.message : 'Correo o contraseña incorrectos.');
+          });
+        });
+      }, 'bindAdminModal');
+    }
+
+    function handleAdminRegister() {
+      safeRun(function () {
+        hideAdminError();
+
+        if (!auth && !initFirebaseIfConfigured()) {
+          showAdminError('Primero pega tu firebaseConfig en el código.');
+          return;
+        }
+
+        var email = document.getElementById('admin-email').value.trim();
+        var pass = document.getElementById('admin-password').value;
+
+        if (!email || pass.length < 6) {
+          showAdminError('Ingresa un correo válido y una contraseña de al menos 6 caracteres.');
+          return;
+        }
+
+        auth.createUserWithEmailAndPassword(email, pass).catch(function (err) {
+          showAdminError((err && err.message) ? err.message : 'No se pudo registrar la cuenta.');
+        });
+      }, 'handleAdminRegister');
+    }
+
+    function handleAdminLogout() {
+      safeRun(function () {
+        if (auth) {
+          auth.signOut();
+        }
+      }, 'handleAdminLogout');
+    }
+
+    function subscribeToAdminBookings() {
+      safeRun(function () {
+        var listEl = document.getElementById('admin-bookings-list');
+        if (!db || !listEl) return;
+
+        if (typeof unsubscribeAdminBookings === 'function') {
+          unsubscribeAdminBookings();
+          unsubscribeAdminBookings = null;
+        }
+
+        unsubscribeAdminBookings = db.collection('citas').onSnapshot(function (snap) {
+          if (!snap || snap.empty) {
+            listEl.innerHTML = '<p class="text-sm text-[#666666] text-center py-6">No hay citas registradas en Firestore todavía.</p>';
+            return;
+          }
+
+          var html = '';
+          snap.forEach(function (doc) {
+            var d = doc.data() || {};
+            var status = d.status || 'pendiente';
+            var confirmMsg = encodeURIComponent(
+              'Hola ' + (d.clientName || '') + ', tu cita ' + (d.code || '') +
+              ' en ALGILMO Barber Shop (' + (d.date || '') + ' a las ' + (d.time || '') + ') está ' + status.toUpperCase() + '.'
+            );
+            var cleanPhone = String(d.clientPhone || '').replace(/\D/g, '');
+            if (cleanPhone && cleanPhone.length === 10) cleanPhone = '57' + cleanPhone;
+
+            html +=
+              '<div class="p-4 rounded-2xl bg-[#F5F5F5] border border-[#E5E5E5] space-y-2 text-xs">' +
+              '<div class="flex justify-between font-bold gap-2">' +
+              '<span>' + (d.clientName || '') + ' (' + (d.clientPhone || '') + ')</span>' +
+              '<span>' + (d.totalFormatted || formatCOP(d.total || 0)) + '</span>' +
+              '</div>' +
+              '<p class="font-semibold">' + (d.serviceName || '') + ' • ' + (d.modality || '') + ' • Estado: <span class="uppercase">' + status + '</span></p>' +
+              '<p class="text-[#666666]">Código: ' + (d.code || '') + ' • Fecha: ' + (d.date || '') + ' • Hora: ' + (d.time || '') + '</p>' +
+              (d.domicilioText ? '<p class="text-[#666666]">Domicilio: ' + d.domicilioText + '</p>' : '') +
+              (d.drink ? '<p class="text-[#666666]">Bebida: ' + d.drink + '</p>' : '') +
+              '<div class="flex flex-wrap gap-2 pt-1">' +
+              '<button type="button" onclick="updateBookingStatus(\'' + doc.id + '\', \'aceptada\')" class="px-3 py-1.5 rounded-xl bg-[#0A0A0A] text-white font-bold">Aceptar cita</button>' +
+              '<button type="button" onclick="updateBookingStatus(\'' + doc.id + '\', \'cancelada\')" class="px-3 py-1.5 rounded-xl bg-white border border-[#E5E5E5] text-[#0A0A0A] font-bold">Cancelar</button>' +
+              (cleanPhone ? '<a href="https://wa.me/' + cleanPhone + '?text=' + confirmMsg + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white border border-[#E5E5E5] text-[#0A0A0A] font-bold underline">Avisar por WhatsApp</a>' : '') +
+              '</div>' +
+              '</div>';
+          });
+
+          listEl.innerHTML = html;
+        }, function (err) {
+          listEl.innerHTML = '<p class="text-xs text-[#666666]">Error al leer citas: ' + (err && err.message ? err.message : '') + '</p>';
+        });
+      }, 'subscribeToAdminBookings');
+    }
+
+    function updateBookingStatus(docId, newStatus) {
+      safeRun(function () {
+        if (!db || !docId) return;
+        db.collection('citas').doc(docId).update({
+          status: newStatus
+        }).catch(function (err) {
+          if (window.console && console.warn) {
+            console.warn('[ALGILMO updateBookingStatus]:', err);
+          }
+        });
+      }, 'updateBookingStatus');
+    }
+
+    // ==================== UI & RESERVAS ====================
     function bindPressFeedback() {
       safeRun(function () {
         var buttons = document.querySelectorAll('.btn-3d-dark, .btn-3d-light');
@@ -1624,7 +1666,7 @@
         var bookings = getBookings();
         var takenMap = {};
         for (var i = 0; i < bookings.length; i++) {
-          if (bookings[i] && bookings[i].date === state.date && bookings[i].time) {
+          if (bookings[i] && bookings[i].date === state.date && bookings[i].time && bookings[i].status !== 'cancelada') {
             takenMap[bookings[i].time] = true;
           }
         }
@@ -1825,7 +1867,7 @@
 
         var currentBookings = getBookings();
         for (var j = 0; j < currentBookings.length; j++) {
-          if (currentBookings[j].date === state.date && currentBookings[j].time === state.time) {
+          if (currentBookings[j].date === state.date && currentBookings[j].time === state.time && currentBookings[j].status !== 'cancelada') {
             showFormError('Ese horario acaba de ocuparse para la fecha elegida. Selecciona otra hora.');
             renderTimeSlots();
             return;
@@ -1843,9 +1885,10 @@
 
         var record = {
           code: code,
+          status: 'pendiente',
           modality: isHome ? 'A Domicilio' : 'En Barbería',
           domicilio: isHome ? dom : null,
-          address: isHome ? formatDomicilioText(dom) : '',
+          domicilioText: isHome ? formatDomicilioText(dom) : '',
           clientName: clientName,
           clientPhone: clientPhone,
           serviceName: srv.name,
@@ -1863,27 +1906,10 @@
         currentBookings.unshift(record);
         saveBookings(currentBookings);
 
-        if (!db) initFirebaseIfConfigured();
-        if (db && window.firebase && firebase.firestore && firebase.firestore.FieldValue) {
-          db.collection('citas').add({
-            code: record.code,
-            modality: record.modality,
-            domicilio: record.domicilio,
-            address: record.address,
-            clientName: record.clientName,
-            clientPhone: record.clientPhone,
-            serviceName: record.serviceName,
-            barberName: record.barberName,
-            date: record.date,
-            time: record.time,
-            drink: record.drink,
-            notes: record.notes,
-            total: record.total,
-            totalFormatted: record.totalFormatted,
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-          }).catch(function (fireErr) {
+        if (db) {
+          db.collection('citas').add(record).catch(function (err) {
             if (window.console && console.warn) {
-              console.warn('[ALGILMO Firestore save warning]:', fireErr);
+              console.warn('[ALGILMO firestore add]:', err);
             }
           });
         }
@@ -2079,7 +2105,7 @@
       }, 'cancelBooking');
     }
 
-    // ==================== GALERÍA CON FALLBACK SEGURO Y VISOR MODAL ====================
+    // ==================== GALERÍA ====================
     function setGalleryFilter(filter) {
       state.galleryFilter = filter;
       renderGalleryFilters();
